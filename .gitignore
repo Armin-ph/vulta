@@ -1,0 +1,79 @@
+# ============================================================
+# Vulta — .gitignore
+# این فایل تعیین می‌کند چه چیزی هرگز روی GitHub نرود.
+# ============================================================
+
+# ---------- اسناد خصوصی (هرگز commit/push نمی‌شوند) ----------
+CHANGELOG.md
+DEVELOPER.md
+
+# ---------- کلیدها و امضا (بحرانی) ----------
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+secrets.properties
+
+# ---------- اندروید ----------
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.so
+!/app/src/main/jniLibs/**/*.so
+captures/
+.cxx/
+.externalNativeBuild/
+release/
+app/release/
+app/debug/
+output.json
+
+# ---------- Gradle ----------
+.gradle/
+build/
+app/build/
+**/build/
+local.properties
+gradle.properties.bak
+.gradletasknamecache
+
+# ---------- IDE ----------
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.fleet/
+*.hprof
+
+# ---------- سیستم‌عامل ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- ابزارها و موقت ----------
+.zwork/
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+.crashlytics/
+*.hprof
+lint-results*.html
+lint-results*.xml
+
+# ---------- تست و پوشش ----------
+test-output/
+jacoco.exec
+coverage/
+
+# ---------- داده محلی ----------
+# (هیچ فایل داده‌ای نباید در ریپو باشد؛ این‌ها فقط برای اطمینان)
+*.db
+*.db-shm
+*.db-wal
+*.vulta

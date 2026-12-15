@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      تم پایه Activity. رنگ پس‌زمینه پنجره سرمه‌ای است تا هنگام باز شدن
+      اپ و پیش از رسم Compose، فلاش روشن دیده نشود.
+      رنگ‌های واقعی رابط در Compose (ui/theme) تعریف شده‌اند.
+      والد AppCompat است تا تغییر زبانِ درون‌برنامه‌ای روی اندروید ۸ تا ۱۲ هم کار کند.
+    -->
+    <style name="Theme.Vulta" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/vulta_background</item>
+        <item name="android:colorBackground">@color/vulta_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+    <!--
+      تم VaultUnlockActivity (فاز ۸).
+      نیمه‌شفاف تا اپ مبدأ (مرورگر/اپ دیگر) پشتش دیده شود و کاربر بفهمد
+      جریان Autofill قطع نشده. پس‌زمینه شفاف است؛ پردهٔ تیره را Compose می‌کشد.
+    -->
+    <style name="Theme.Vulta.Transparent" parent="Theme.Vulta">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+</resources>

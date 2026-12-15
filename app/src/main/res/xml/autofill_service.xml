@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  اعلان سرویس Autofill به سیستم.
+
+  settingsActivity: صفحه‌ای که سیستم با «تنظیمات» سرویس باز می‌کند. MainActivity
+  است تا کاربر مستقیم به تنظیمات خودمان برسد (تب Settings با بخش Autofill).
+-->
+<autofill-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.vulta.app.MainActivity" />

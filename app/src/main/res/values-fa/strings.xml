@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vulta</string>
+    <string name="app_tagline">گاوصندوق دیجیتال امن</string>
+
+    <string name="cd_app_logo">نشان Vulta</string>
+
+    <!-- مرحله ۰ — اسکلت پروژه -->
+    <string name="stage_badge">مرحله ۰</string>
+    <string name="stage_title">اسکلت پروژه آماده است</string>
+    <string name="stage_body">ساختار پروژه، تم، فونت فارسی و ناوبری پایه ساخته شد. مرحله بعد هسته رمزنگاری است.</string>
+
+    <string name="stage_theme">ظاهر</string>
+    <string name="stage_theme_system">سیستم</string>
+    <string name="stage_theme_dark">تیره</string>
+    <string name="stage_theme_light">روشن</string>
+
+    <string name="stage_language">زبان</string>
+    <string name="stage_language_system">سیستم</string>
+    <string name="stage_language_fa">فارسی</string>
+    <string name="stage_language_en">English</string>
+
+    <string name="stage_next_title">مراحل بعدی</string>
+    <string name="stage_next_1">هسته رمزنگاری: Argon2id، AES-256-GCM و مدیریت کلید</string>
+    <string name="stage_next_2">دیتابیس و ریپازیتوری‌ها</string>
+    <string name="stage_next_3">نشست، قفل خودکار و صفحه ورود</string>
+    <string name="stage_next_4">دیزاین‌سیستم و صفحات اصلی</string>
+
+    <string name="stage_footer">نسخه %1$s</string>
+
+    <!-- مشترک -->
+    <string name="common_cancel">لغو</string>
+    <string name="common_show_password">نمایش رمز</string>
+
+    <!-- خطاها -->
+    <string name="err_password_short">حداقل ۱۰ کاراکتر لازم است.</string>
+    <string name="err_password_long">رمز بیش از حد بلند است (حداکثر ۲۵۶).</string>
+    <string name="err_password_common">این رمز خیلی رایج است؛ یک رمز یکتا انتخاب کنید.</string>
+    <string name="err_password_repeated">یک کاراکتر تکراری رمز نیست.</string>
+    <string name="err_password_digits">فقط رقم کافی نیست؛ حرف هم اضافه کنید.</string>
+    <string name="err_password_mismatch">دو رمز با هم یکسان نیستند.</string>
+    <string name="err_wrong_password">رمز اصلی نادرست است.</string>
+    <string name="err_locked_out">تلاش بیش از حد. کمی صبر کنید.</string>
+    <string name="err_corrupted_vault">داده‌های گاوصندوق قابل خواندن نیست.</string>
+    <string name="err_biometric_invalidated">اثر انگشت تغییر کرده است. با رمز اصلی وارد شوید.</string>
+    <string name="err_biometric_unavailable">باز کردن با اثر انگشت روی این دستگاه تنظیم نشده است.</string>
+    <string name="err_biometric_failed">تأیید اثر انگشت ناموفق بود. دوباره تلاش کنید.</string>
+    <string name="err_kdf_unavailable">پردازش امن کلید روی این دستگاه پشتیبانی نمی‌شود.</string>
+    <string name="err_storage">نوشتن روی حافظه ممکن نشد. فضای آزاد را بررسی کنید.</string>
+    <string name="err_crypto">رمزگشایی ناموفق بود.</string>
+    <string name="err_no_vault">هنوز گاوصندوقی ساخته نشده است.</string>
+    <string name="err_invalid_input">ورودی نامعتبر است.</string>
+    <string name="err_locked">گاوصندوق قفل است.</string>
+    <string name="err_already_exists">گاوصندوق از قبل وجود دارد.</string>
+
+    <!-- راه‌اندازی -->
+    <string name="setup_intro_title">گاوصندوق شخصی شما</string>
+    <string name="setup_intro_body">همه‌چیز روی همین دستگاه می‌ماند. نه حساب، نه ابر، نه ردیابی.</string>
+    <string name="setup_intro_b1">رمزنگاری AES-256 برای هر ورودی</string>
+    <string name="setup_intro_b2">Argon2id از رمز اصلی محافظت می‌کند</string>
+    <string name="setup_intro_b3">هیچ داده‌ای از گوشی خارج نمی‌شود</string>
+    <string name="setup_intro_start">شروع</string>
+    <string name="setup_intro_footnote">در ادامه یک رمز اصلی و یک کلید بازیابی می‌سازید.</string>
+
+    <string name="setup_password_title">رمز اصلی</string>
+    <string name="setup_password_subtitle">تنها رمزی که باید به خاطر بسپارید. بازیابی نمی‌شود — کلید بازیابی را جای امن نگه دارید.</string>
+    <string name="setup_password_label">رمز اصلی</string>
+    <string name="setup_password_confirm">تکرار رمز</string>
+    <string name="setup_password_create">ساختن گاوصندوق</string>
+    <string name="setup_password_creating">در حال ساخت…</string>
+    <string name="setup_password_hint">حداقل ۱۰ کاراکتر. یک عبارت چندکلمه‌ای انتخاب خوبی است.</string>
+    <string name="check_min_length">حداقل ۱۰ کاراکتر</string>
+    <string name="check_not_common">رمز رایج نباشد</string>
+    <string name="check_mixed">حرف و رقم، یا یک عبارت بلند</string>
+
+    <string name="setup_recovery_title">کلید بازیابی</string>
+    <string name="setup_recovery_subtitle">اگر رمز اصلی را فراموش کنید، تنها راه بازگشت همین کلید است.</string>
+    <string name="setup_recovery_copy">کپی</string>
+    <string name="setup_recovery_copied">کپی شد</string>
+    <string name="setup_recovery_ack">کلید بازیابی را نوشتم و جای امنی نگه داشتم.</string>
+    <string name="setup_recovery_warning">آن را با کسی تقسیم نکنید و در اسکرین‌شات یا اپ یادداشت نگه ندارید.</string>
+    <string name="setup_recovery_continue">ادامه</string>
+
+    <string name="setup_biometric_title">باز کردن سریع‌تر</string>
+    <string name="setup_biometric_subtitle">با اثر انگشت، بدون تایپ رمز اصلی گاوصندوق را باز کنید.</string>
+    <string name="setup_biometric_prompt_subtitle">برای فعال‌سازی تأیید کنید</string>
+    <string name="setup_biometric_enable">فعال‌سازی باز کردن با اثر انگشت</string>
+    <string name="setup_biometric_skip">فعلاً نه</string>
+    <string name="setup_biometric_unavailable">روی این دستگاه اثر انگشتی ثبت نشده است. بعداً از تنظیمات می‌توانید فعال کنید.</string>
+
+    <string name="biometric_prompt_title">باز کردن Vulta</string>
+
+    <!-- باز کردن -->
+    <string name="unlock_title">گاوصندوق قفل است</string>
+    <string name="unlock_subtitle">برای ادامه رمز اصلی را وارد کنید</string>
+    <string name="unlock_password_label">رمز اصلی</string>
+    <string name="unlock_button">باز کردن</string>
+    <string name="unlock_biometric">استفاده از اثر انگشت</string>
+    <string name="unlock_biometric_subtitle">هویت خود را تأیید کنید</string>
+    <string name="unlock_forgot">رمز را فراموش کرده‌اید؟ با کلید بازیابی</string>
+    <string name="unlock_locked_for">تلاش بیش از حد. %1$d ثانیه دیگر تلاش کنید</string>
+
+    <string name="recovery_dialog_title">کلید بازیابی</string>
+    <string name="recovery_dialog_body">کلید بازیابی را وارد کنید و یک رمز اصلی جدید بگذارید. ورودی‌های فعلی دست‌نخورده می‌مانند.</string>
+    <string name="recovery_dialog_key_label">کلید بازیابی</string>
+    <string name="recovery_dialog_new_password">رمز اصلی جدید</string>
+    <string name="recovery_dialog_action">بازیابی</string>
+    <!-- تب‌ها -->
+    <string name="tab_home">خانه</string>
+    <string name="tab_vault">گاوصندوق</string>
+    <string name="tab_tools">ابزارها</string>
+    <string name="tab_settings">تنظیمات</string>
+    <string name="common_soon">در فاز بعدی می‌آید</string>
+    <string name="common_soon_tag">(بزودی)</string>
+
+    <!-- خانه -->
+    <string name="home_score_title">امتیاز امنیت</string>
+    <string name="home_score_empty">اولین ورودی را اضافه کنید</string>
+    <string name="home_score_excellent">عالی — همین‌طور ادامه بده</string>
+    <string name="home_score_good">خوب، چند مورد برای اصلاح</string>
+    <string name="home_score_fair">نیاز به رسیدگی</string>
+    <string name="home_score_poor">در معرض خطر</string>
+    <string name="home_score_short">امتیاز %1$d</string>
+    <string name="home_items_count">%1$d مورد</string>
+    <string name="home_needs_attention">%1$d مورد نیاز به بررسی دارد</string>
+    <string name="home_quick_access">دسترسی سریع</string>
+    <string name="home_tile_vault">گاوصندوق من</string>
+    <string name="home_tile_sync">همگام‌سازی دستگاه</string>
+    <string name="home_tile_backup">پشتیبان محلی</string>
+    <string name="home_tile_security">امنیت</string>
+    <string name="home_tile_tools">ابزار رمز</string>
+    <string name="home_tile_totp">احرازگر</string>
+    <string name="home_lock_now">قفل کن</string>
+    <string name="home_unlocked_hint">گاوصندوق باز است. با خروج از برنامه خودکار قفل می‌شود.</string>
+    <string name="home_soon">به‌زودی</string>
+
+    <!-- گاوصندوق -->
+    <string name="vault_title">گاوصندوق من</string>
+    <string name="vault_items_count">%1$d مورد</string>
+    <string name="vault_search">جستجو در گاوصندوق…</string>
+    <string name="vault_favorites">علاقه‌مندی‌ها</string>
+    <string name="vault_filter_all">همه</string>
+    <string name="vault_empty_title">هنوز چیزی ذخیره نکردی</string>
+    <string name="vault_empty_body">اولین ورودی‌ات اینجا نمایش داده می‌شود، رمزنگاری‌شده روی همین دستگاه.</string>
+    <string name="vault_empty_action">افزودن اولین مورد</string>
+    <string name="vault_no_match_title">چیزی پیدا نشد</string>
+    <string name="vault_no_match_body">واژه‌ی دیگری را امتحان کن یا فیلترها را پاک کن.</string>
+    <string name="vault_add">افزودن مورد</string>
+    <string name="vault_untitled">بی‌عنوان</string>
+    <string name="vault_action_edit">ویرایش</string>
+    <string name="vault_action_favorite">افزودن به علاقه‌مندی‌ها</string>
+    <string name="vault_action_unfavorite">حذف از علاقه‌مندی‌ها</string>
+    <string name="vault_action_trash">انتقال به سطل</string>
+    <string name="vault_trash_confirm_title">به سطل منتقل شود؟</string>
+    <string name="vault_trash_confirm_body">مورد به‌مدت ۳۰ روز در سطل می‌ماند و بعد برای همیشه حذف می‌شود.</string>
+    <string name="vault_trashed">به سطل منتقل شد</string>
+
+    <!-- انواع -->
+    <string name="type_website">وب‌سایت‌ها</string>
+    <string name="type_email">ایمیل‌ها</string>
+    <string name="type_social">شبکه اجتماعی</string>
+    <string name="type_banking">بانکی</string>
+    <string name="type_server">سرورها</string>
+    <string name="type_ssh">SSH / FTP</string>
+    <string name="type_wifi">وای‌فای</string>
+    <string name="type_license">لایسنس</string>
+    <string name="type_api_key">کلید API</string>
+    <string name="type_note">یادداشت‌ها</string>
+    <string name="type_identity">هویت</string>
+    <string name="type_custom">سفارشی</string>
+
+    <!-- ابزارها -->
+    <string name="tools_title">ابزارها</string>
+    <string name="tools_subtitle">هر چیزی که به امن ماندن کمک می‌کند</string>
+    <string name="tools_generator">سازنده رمز</string>
+    <string name="tools_totp">احرازگر</string>
+    <string name="tools_categories">دسته‌بندی‌ها</string>
+    <string name="tools_sync">همگام‌سازی دستگاه</string>
+    <string name="tools_trash">سطل</string>
+    <string name="tools_qr">اتصال با QR</string>
+
+    <!-- تنظیمات -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_subtitle">امنیت، داده و ظاهر</string>
+    <string name="settings_group_appearance">ظاهر</string>
+    <string name="settings_group_security">امنیت</string>
+    <string name="settings_group_about">درباره</string>
+    <string name="settings_theme">تم</string>
+    <string name="settings_theme_system">سیستم</string>
+    <string name="settings_theme_dark">تیره</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_language_system">سیستم</string>
+    <string name="settings_language_fa">فارسی</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_lock_now">همین حالا قفل کن</string>
+    <string name="settings_lock_now_sub">کلید همان لحظه از حافظه پاک می‌شود</string>
+    <string name="settings_auto_lock">قفل خودکار</string>
+    <string name="settings_auto_lock_instant">بی‌درنگ بعد از خروج از برنامه</string>
+    <string name="settings_auto_lock_minutes">%1$d دقیقه بعد از رفتن به پس‌زمینه</string>
+    <string name="settings_lock_screen_off">قفل با خاموش شدن صفحه</string>
+    <string name="settings_lock_screen_off_sub">پیشنهاد می‌شود. قابل ویرایش در مرکز امنیت.</string>
+    <string name="settings_version">نسخه %1$s (بیلد %2$d)</string>
+    <string name="settings_privacy">سیاست حریم خصوصی</string>
+    <string name="settings_privacy_sub">فقط آفلاین — هیچ داده‌ای از دستگاه خارج نمی‌شود</string>
+    <string name="settings_offline_note">Vulta حساب، ابر و تحلیل ندارد. رمز اصلی هرگز از این دستگاه خارج نمی‌شود.</string>
+    <!-- پیش‌نمایش دیزاین‌سیستم (دیباگ) -->
+    <string name="design_preview_title">پیش‌نمایش دیزاین‌سیستم</string>
+    <string name="design_buttons">دکمه‌ها</string>
+    <string name="design_inputs">ورودی‌ها</string>
+    <string name="design_chips">چیپ‌ها و تگ‌ها</string>
+    <string name="design_cards">کارت‌ها</string>
+    <string name="design_indicators">نشانگرها</string>
+    <string name="design_empty">حالت خالی</string>
+    <string name="design_sample">نمونه</string>
+    <string name="design_label">برچسب</string>
+    <string name="design_placeholder">متن راهنما</string>
+    <string name="design_password">رمز</string>
+    <string name="design_support">متن پشتیبان</string>
+    <string name="design_error">فیلد خطا</string>
+    <string name="design_error_text">این مقدار معتبر نیست</string>
+    <!-- مشترک (فاز ۵) -->
+    <string name="common_save">ذخیره</string>
+    <string name="common_saving">در حال ذخیره…</string>
+    <string name="common_close">بستن</string>
+
+    <!-- فیلدها -->
+    <string name="field_title">عنوان</string>
+    <string name="field_username">نام کاربری</string>
+    <string name="field_password">رمز</string>
+    <string name="field_url">وب‌سایت</string>
+    <string name="field_email">ایمیل</string>
+    <string name="field_phone">تلفن</string>
+    <string name="field_notes">یادداشت</string>
+    <string name="field_category">دسته</string>
+    <string name="field_category_none">بدون دسته</string>
+    <string name="field_tags">تگ‌ها</string>
+    <string name="field_tags_hint">با کاما جدا کنید</string>
+    <string name="field_provider">سرویس‌دهنده</string>
+    <string name="field_imap_host">هاست IMAP</string>
+    <string name="field_smtp_host">هاست SMTP</string>
+    <string name="field_platform">پلتفرم</string>
+    <string name="field_handle">شناسه</string>
+    <string name="field_recovery_email">ایمیل بازیابی</string>
+    <string name="field_bank_name">بانک</string>
+    <string name="field_card_number">شماره کارت</string>
+    <string name="field_iban">شبا / حساب</string>
+    <string name="field_cvv">CVV2</string>
+    <string name="field_card_expiry">تاریخ انقضا</string>
+    <string name="field_holder_name">نام صاحب کارت</string>
+    <string name="field_host">هاست</string>
+    <string name="field_port">پورت</string>
+    <string name="field_protocol">پروتکل</string>
+    <string name="field_private_key">کلید خصوصی</string>
+    <string name="field_passphrase">عبارت عبور</string>
+    <string name="field_ssid">نام شبکه (SSID)</string>
+    <string name="field_security">امنیت</string>
+    <string name="field_hidden_network">شبکه پنهان</string>
+    <string name="field_product">محصول</string>
+    <string name="field_license_key">کلید لایسنس</string>
+    <string name="field_licensed_to">به نام</string>
+    <string name="field_expiry_date">تاریخ انقضا</string>
+    <string name="field_service">سرویس</string>
+    <string name="field_key_id">شناسه کلید</string>
+    <string name="field_secret_key">کلید محرمانه</string>
+    <string name="field_endpoint">آدرس سرویس</string>
+    <string name="field_content">متن</string>
+    <string name="field_first_name">نام</string>
+    <string name="field_last_name">نام خانوادگی</string>
+    <string name="field_national_id">کد ملی</string>
+    <string name="field_birth_date">تاریخ تولد</string>
+    <string name="field_address">نشانی</string>
+
+    <!-- فرم آیتم -->
+    <string name="editor_new_title">ورودی جدید</string>
+    <string name="editor_edit_title">ویرایش ورودی</string>
+    <string name="editor_not_found">این ورودی دیگر وجود ندارد.</string>
+    <string name="editor_title_required">عنوان لازم است</string>
+    <string name="editor_generate">تولید رمز</string>
+    <string name="editor_custom_fields">فیلدهای اضافی</string>
+    <string name="editor_add_field">افزودن فیلد</string>
+    <string name="editor_field_label">برچسب</string>
+    <string name="editor_field_value">مقدار</string>
+    <string name="editor_field_sensitive">حساس (در لیست مخفی)</string>
+    <string name="editor_favorite">افزودن به علاقه‌مندی‌ها</string>
+    <string name="editor_save">ذخیره ورودی</string>
+    <string name="editor_type_change_hint">با تغییر نوع، فیلدهای نوع دیگر پنهان می‌شوند ولی ذخیره می‌مانند.</string>
+    <string name="editor_discard_title">تغییرات ذخیره‌نشده</string>
+    <string name="editor_discard_body">تغییراتی دارید که هنوز ذخیره نشده است.</string>
+    <string name="editor_discard">دور انداختن</string>
+    <string name="editor_keep_editing">ادامه ویرایش</string>
+
+    <!-- جزئیات -->
+    <string name="detail_copy">کپی</string>
+    <string name="detail_copied">کپی شد — ۳۰ ثانیه دیگر پاک می‌شود</string>
+    <string name="detail_copy_failed">کپی نشد</string>
+    <string name="detail_edit">ویرایش</string>
+    <string name="detail_open_site">باز کردن وب‌سایت</string>
+    <string name="detail_updated_at">آخرین تغییر: %1$s پیش</string>
+    <string name="link_blocked_title">لینک مسدود شد</string>
+    <string name="link_blocked_body">این ورودی یک لینک %1$s: دارد. فقط لینک وب (http/https) باز می‌شود.</string>
+    <string name="link_suspicious_title">آدرس مشکوک</string>
+    <string name="link_suspicious_body">آدرس %1$s الفباهای هم‌شکل را ترکیب کرده و ممکن است تقلیدی باشد. باز شود؟</string>
+    <string name="link_open_anyway">باز کن</string>
+
+    <!-- دسته‌بندی‌ها -->
+    <string name="categories_new">دسته جدید</string>
+    <string name="categories_rename">تغییر نام دسته</string>
+    <string name="categories_name">نام</string>
+    <string name="categories_delete">حذف</string>
+    <string name="categories_delete_title">دسته حذف شود؟</string>
+    <string name="categories_delete_body">«%1$s» حذف می‌شود. ورودی‌هایش بدون دسته در گاوصندوق می‌مانند.</string>
+    <string name="categories_system_locked">دسته‌های پیش‌فرض قابل حذف نیستند.</string>
+
+    <!-- سطل -->
+    <string name="trash_count">%1$d مورد</string>
+    <string name="trash_days_left">%1$d روز باقی مانده</string>
+    <string name="trash_restore">بازگردانی</string>
+    <string name="trash_purge">حذف دائمی</string>
+    <string name="trash_purge_title">برای همیشه حذف شود؟</string>
+    <string name="trash_purge_body">این کار برگشت‌ناپذیر است.</string>
+    <string name="trash_empty_title">سطل خالی است</string>
+    <string name="trash_empty_body">ورودی‌های حذف‌شده ۳۰ روز اینجا می‌مانند و بعد پاک می‌شوند.</string>
+    <string name="trash_empty_action">خالی‌کردن سطل</string>
+    <string name="trash_empty_confirm_title">سطل خالی شود؟</string>
+    <string name="trash_empty_confirm_body">همه‌ی %1$d مورد برای همیشه حذف می‌شوند.</string>
+    <string name="trash_empty_confirm">حذف همه</string>
+
+    <!-- لیست گاوصندوق -->
+    <string name="vault_sort">مرتب‌سازی</string>
+    <string name="vault_sort_name">نام</string>
+    <string name="vault_sort_newest">تازه‌ترین</string>
+    <string name="vault_sort_oldest">قدیمی‌ترین</string>
+
+    <!-- ابزارها (فاز ۶) -->
+    <string name="common_back">بازگشت</string>
+    <string name="tools_generator_desc">ساخت رمز و عبارت عبور قوی</string>
+    <string name="tools_totp_desc">کد دومرحله‌ای، کاملاً بدون اینترنت</string>
+    <string name="tools_qr_desc">افزودن کد با اسکن QR</string>
+    <string name="tools_security">بررسی امنیت</string>
+    <string name="tools_security_desc">پیدا کردن رمزهای ضعیف، تکراری و قدیمی</string>
+
+    <!-- پر کردن خودکار (فاز ۸) -->
+    <string name="autofill_service_label">وولتا</string>
+    <string name="autofill_unlock_dataset_title">باز کردن وولتا</string>
+    <string name="autofill_unlock_dataset_subtitle">برای پر کردن، گاوصندوق را باز کنید</string>
+    <string name="autofill_unlock_title">برای پر کردن باز کنید</string>
+    <string name="autofill_unlock_body">وولتا فرم %1$s را پر می‌کند</string>
+    <string name="autofill_unknown_target">این اپ</string>
+    <string name="autofill_reason_subdomain">همان سایت، زیردامنه</string>
+    <string name="autofill_reason_app">تطبیق با نام اپ — دامنه تأیید نشد</string>
+    <string name="autofill_reason_no_domain">دامنه‌ای برای تأیید نیست</string>
+    <string name="autofill_reason_otp">کد یک‌بارمصرف هم پر می‌شود</string>
+    <string name="autofill_reason_no_username">نام کاربری ذخیره نشده</string>
+    <string name="settings_group_autofill">پر کردن خودکار</string>
+    <string name="settings_autofill_service">سرویس Autofill اندروید</string>
+    <string name="settings_autofill_service_on">وولتا سرویس Autofill است</string>
+    <string name="settings_autofill_service_off">فعال نیست — برای روشن کردن بزنید</string>
+    <string name="settings_autofill_no_settings">تنظیمات Autofill روی این دستگاه باز نشد</string>
+    <string name="settings_autofill_enabled">پیشنهاد پر کردن فرم</string>
+    <string name="settings_autofill_enabled_sub">خاموش یعنی وولتا در اپ‌های دیگر ساکت می‌ماند</string>
+    <string name="settings_lock_after_autofill">قفل بعد از پر کردن</string>
+    <string name="settings_lock_after_autofill_sub">به‌محض پر شدن فرم، گاوصندوق دوباره قفل می‌شود</string>
+
+    <!-- سازندهٔ رمز -->
+    <string name="generator_mode_random">رمز</string>
+    <string name="generator_mode_passphrase">عبارت عبور</string>
+    <string name="generator_regenerate">یکی دیگر</string>
+    <string name="generator_length">طول</string>
+    <string name="generator_length_value">%1$d نویسه</string>
+    <string name="generator_uppercase">حروف بزرگ (A-Z)</string>
+    <string name="generator_lowercase">حروف کوچک (a-z)</string>
+    <string name="generator_digits">عدد (0-9)</string>
+    <string name="generator_symbols">نماد (!@#$)</string>
+    <string name="generator_avoid_ambiguous">پرهیز از نویسه‌های هم‌شکل (0O1lI)</string>
+    <string name="generator_words">تعداد کلمه</string>
+    <string name="generator_separator">جداکننده</string>
+    <string name="generator_capitalize">حرف اول هر کلمه بزرگ</string>
+    <string name="generator_append_digits">افزودن عدد دو‌رقمی</string>
+    <string name="generator_append_symbol">افزودن یک نماد</string>
+    <string name="generator_strength_detail">~%1$d بیت · کرک در حدود %2$s</string>
+    <string name="generator_wordlist_fallback">فهرست واژه‌ها کامل بارگذاری نشد (%1$d کلمه). قدرتی که می‌بینی واقعی است — فقط کمتر.</string>
+    <string name="generator_use_in_item">استفاده در آیتم</string>
+    <string name="generator_save_in_vault">ذخیره در گاوصندوق</string>
+
+    <!-- برچسب قدرت و زمان کرک -->
+    <string name="strength_very_weak">خیلی ضعیف</string>
+    <string name="strength_weak">ضعیف</string>
+    <string name="strength_fair">متوسط</string>
+    <string name="strength_strong">قوی</string>
+    <string name="strength_very_strong">خیلی قوی</string>
+    <string name="crack_seconds">ثانیه</string>
+    <string name="crack_minutes">دقیقه</string>
+    <string name="crack_hours">ساعت</string>
+    <string name="crack_days">روز</string>
+    <string name="crack_months">ماه</string>
+    <string name="crack_years">سال</string>
+    <string name="crack_centuries">قرن</string>
+    <string name="crack_unreachable">عملاً ناممکن</string>
+
+    <!-- احرازگر -->
+    <string name="totp_add">افزودن</string>
+    <string name="totp_added">حساب اضافه شد</string>
+    <string name="totp_copied">کد کپی شد — ۳۰ ثانیه دیگر پاک می‌شود</string>
+    <string name="totp_accounts_count">%1$d حساب</string>
+    <string name="totp_empty_title">هنوز حسابی نیست</string>
+    <string name="totp_empty_body">با اسکن QR یا وارد کردن دستی، کدهای دومرحله‌ای را همین‌جا داشته باش.</string>
+    <string name="totp_scan">اسکن QR</string>
+    <string name="totp_enter_manually">ورود دستی</string>
+    <string name="totp_manual_title">افزودن حساب</string>
+    <string name="totp_field_issuer">سرویس (مثلاً Google)</string>
+    <string name="totp_field_account">حساب (ایمیل / نام کاربری)</string>
+    <string name="totp_field_secret">کلید مخفی (Base32)</string>
+    <string name="totp_field_secret_hint">مثل JBSWY3DPEHPK3PXP</string>
+    <string name="totp_advanced">تنظیمات پیشرفته</string>
+    <string name="totp_hide_advanced">بستن تنظیمات پیشرفته</string>
+    <string name="totp_seconds_short">%1$d ثانیه</string>
+    <string name="totp_delete">حذف</string>
+    <string name="totp_delete_title">این حساب حذف شود؟</string>
+    <string name="totp_delete_body">«%1$s» حذف می‌شود و دیگر کدی تولید نمی‌کند. برای استفادهٔ بعدی باید دوباره اضافه‌اش کنی.</string>
+    <string name="totp_error_secret">این کلید مخفی معتبر نیست (Base32 لازم است).</string>
+    <string name="totp_error_name">نام سرویس یا حساب لازم است.</string>
+    <string name="totp_error_type">فقط کدهای زمان‌محور (TOTP) پشتیبانی می‌شوند.</string>
+    <string name="totp_error_qr">این QR یک کد احرازگر نبود.</string>
+
+    <!-- اسکنر QR -->
+    <string name="qr_title">اسکن QR</string>
+    <string name="qr_hint">کد QR را داخل کادر بگیر</string>
+    <string name="qr_privacy">تصویر دوربین از دستگاه بیرون نمی‌رود</string>
+    <string name="qr_torch">چراغ</string>
+    <string name="qr_permission_needed">برای اسکن QR به دوربین نیاز است.</string>
+    <string name="qr_permission_denied">اجازهٔ دوربین داده نشد. می‌توانی از «ورود دستی» استفاده کنی.</string>
+    <string name="qr_grant">اجازه دادن</string>
+
+    <!-- مرکز امنیت (فاز ۷) -->
+    <string name="security_title">امنیت</string>
+    <string name="security_last_checked">آخرین بررسی: %1$s</string>
+    <string name="security_refresh">به‌روزرسانی</string>
+    <string name="security_time_now">همین حالا</string>
+    <string name="security_time_minutes">%1$d دقیقه پیش</string>
+    <string name="security_time_hours">%1$d ساعت پیش</string>
+    <string name="security_time_days">%1$d روز پیش</string>
+    <string name="security_score_fraction">%1$d از ۱۰۰</string>
+    <string name="security_evaluated">%1$d مورد بررسی شد</string>
+    <string name="security_band_excellent">عالی</string>
+    <string name="security_band_good">خوب</string>
+    <string name="security_band_fair">نیاز به کار دارد</string>
+    <string name="security_band_poor">ضعیف</string>
+    <string name="security_band_empty">هنوز چیزی برای بررسی نیست</string>
+    <string name="security_issue_weak">ضعیف</string>
+    <string name="security_issue_reused">تکراری</string>
+    <string name="security_issue_old">قدیمی</string>
+    <string name="security_issue_duplicate">حساب تکراری</string>
+    <string name="security_issue_no_2fa">بدون ۲FA</string>
+    <string name="security_healthy">سالم</string>
+    <string name="security_reason_weak">رمز ضعیف است — حدود %2$d بیت (−%1$d)</string>
+    <string name="security_reason_reused">در %1$d مورد دیگر هم استفاده شده (−%2$d)</string>
+    <string name="security_reason_old">%1$d روز است عوض نشده (−%2$d)</string>
+    <string name="security_reason_duplicate">مثل «%1$s» است (−%2$d)</string>
+    <string name="security_reason_no_2fa">ورود دومرحله‌ای ندارد (−%1$d)</string>
+    <string name="security_item_score">امتیاز %1$d</string>
+    <string name="security_suggestions">پیشنهادها</string>
+    <string name="security_fix">اصلاح</string>
+    <string name="security_filter_all">همه</string>
+    <string name="security_filter_showing">%1$d مورد</string>
+    <string name="security_healthy_count">%1$d سالم</string>
+    <string name="security_empty_title">هنوز چیزی برای بررسی نیست</string>
+    <string name="security_empty_body">اولین آیتمت را بساز؛ همین صفحه امتیازش را می‌دهد.</string>
+    <string name="security_empty_action">رفتن به گاوصندوق</string>
+    <string name="security_empty_hint">تا وقتی حتی یک آیتم رمزدار نباشد، امتیاز صفر می‌ماند.</string>
+    <string name="security_all_clear_title">همه‌چیز مرتب است</string>
+    <string name="security_all_clear_body">رمز ضعیف، تکراری یا قدیمی پیدا نشد.</string>
+    <string name="security_weaklist_warning">لیست رمزهای رایج کامل بارگذاری نشد (%1$d مورد) — تشخیص رمز ضعیف محدودتر از همیشه است.</string>
+    <string name="security_tile_sub">بررسی رمزهای ضعیف</string>
+
+    <string name="backup_title">بکاپ محلی</string>
+    <string name="backup_subtitle">رمزگذاری‌شده، روی همین دستگاه</string>
+    <string name="backup_tile_sub">نسخه پشتیبان رمزگذاری‌شده</string>
+    <string name="backup_last_title">آخرین بکاپ</string>
+    <string name="backup_last_none">هنوز بکاپی نگرفته‌ای</string>
+    <string name="backup_last_never_body">قبل از اینکه مشکلی پیش بیاید یکی بساز.</string>
+    <string name="backup_last_meta">%1$s · %2$d آیتم</string>
+    <string name="backup_cta_create">بکاپ‌گیری اکنون</string>
+    <string name="backup_section_schedule">بکاپ خودکار</string>
+    <string name="backup_auto_title">بکاپ روزانه</string>
+    <string name="backup_auto_desc">بعد از اولین باز کردن گاوصندوق در هر روز، در فضای خصوصی اپ اجرا می‌شود.</string>
+    <string name="backup_retention_title">نگهداری نسخه‌ها</string>
+    <string name="backup_retention_value">%1$d نسخه</string>
+    <string name="backup_section_files">بکاپ‌های این برنامه</string>
+    <string name="backup_empty_files">هنوز فایلی ذخیره نشده</string>
+    <string name="backup_empty_files_body">با «بکاپ‌گیری اکنون» اولین نسخه را بساز.</string>
+    <string name="backup_action_restore_file">بازگردانی از فایل</string>
+    <string name="backup_action_verify_file">بررسی سلامت بکاپ</string>
+    <string name="backup_create_title">بکاپ جدید</string>
+    <string name="backup_mode_device">کلید دستگاه</string>
+    <string name="backup_mode_device_desc">سریع؛ فقط روی همین گاوصندوق کار می‌کند.</string>
+    <string name="backup_mode_password">رمز دلخواه</string>
+    <string name="backup_mode_password_desc">قابل انتقال به گوشی دیگر و مناسب آرشیو بلندمدت.</string>
+    <string name="backup_password_label">رمز بکاپ</string>
+    <string name="backup_password_confirm">تکرار رمز</string>
+    <string name="backup_password_mismatch">رمزها یکسان نیستند</string>
+    <string name="backup_password_hint">حداقل ۸ کاراکتر؛ قابل بازیابی نیست.</string>
+    <string name="backup_password_never_stored">رمز هیچ‌جا ذخیره نمی‌شود.</string>
+    <string name="backup_save_external">ذخیره در محل دلخواه</string>
+    <string name="backup_save_internal">ذخیره در فضای برنامه</string>
+    <string name="backup_created_toast">بکاپ ساخته شد</string>
+    <string name="backup_exported_toast">بکاپ ذخیره شد</string>
+    <string name="backup_saved_internal_toast">در فضای برنامه ذخیره شد</string>
+    <string name="backup_deleted_toast">بکاپ حذف شد</string>
+    <string name="backup_preview_title">مشخصات بکاپ</string>
+    <string name="backup_preview_created">تاریخ ساخت</string>
+    <string name="backup_preview_items">آیتم‌ها</string>
+    <string name="backup_preview_totp">کدهای یک‌بارمصرف</string>
+    <string name="backup_preview_app">نسخه اپ</string>
+    <string name="backup_preview_mode">رمزنگاری</string>
+    <string name="backup_preview_contains_keys">شامل کلیدهای گاوصندوق است — با رمز خودش باز می‌شود.</string>
+    <string name="backup_preview_no_keys">فقط روی همین گاوصندوق کار می‌کند.</string>
+    <string name="backup_preview_other_vault">این فایل از گاوصندوق دیگری است.</string>
+    <string name="backup_policy_title">نحوه بازگردانی</string>
+    <string name="backup_policy_replace">جایگزینی کامل</string>
+    <string name="backup_policy_replace_desc">همه داده فعلی پاک می‌شود و بکاپ جای آن می‌نشیند.</string>
+    <string name="backup_policy_merge">ادغام</string>
+    <string name="backup_policy_merge_desc">فقط آیتم‌های جدیدتر اضافه می‌شوند؛ داده فعلی می‌ماند.</string>
+    <string name="backup_restore_confirm">بازگردانی</string>
+    <string name="backup_restore_warning">اول یک نسخه ایمن از وضعیت فعلی گرفته می‌شود.</string>
+    <string name="backup_restore_done">بازگردانی انجام شد</string>
+    <string name="backup_restore_locked_note">برای دیدن داده دوباره وارد شوید.</string>
+    <string name="backup_report_added_label">افزوده</string>
+    <string name="backup_report_updated_label">به‌روزرسانی</string>
+    <string name="backup_report_kept_label">دست‌نخورده</string>
+    <string name="backup_report_totp_label">کدهای یک‌بارمصرف</string>
+    <string name="backup_report_keys_changed">از این پس رمز اصلی همان بکاپ معتبر است.</string>
+    <string name="backup_report_emergency">نسخه ایمن: %1$s</string>
+    <string name="backup_verify_ok">بکاپ سالم است</string>
+    <string name="backup_verify_failed">بکاپ سالم نیست</string>
+    <string name="backup_verify_title">نتیجه بررسی</string>
+    <string name="backup_verify_header">هش متادیتا</string>
+    <string name="backup_verify_decrypt">رمزگشایی</string>
+    <string name="backup_verify_payload">هش محتوا</string>
+    <string name="backup_verify_shape">ساختار</string>
+    <string name="backup_verify_sample">نمونه‌برداری آیتم‌ها</string>
+    <string name="backup_verify_skipped">با اولین باز کردن بررسی می‌شود</string>
+    <string name="backup_ok">سالم</string>
+    <string name="backup_failed">ناموفق</string>
+    <string name="backup_delete_title">حذف بکاپ</string>
+    <string name="backup_delete_body">«%1$s» حذف شود؟</string>
+    <string name="backup_delete_confirm">حذف</string>
+    <string name="backup_record_auto">خودکار</string>
+    <string name="backup_record_manual">دستی</string>
+    <string name="backup_record_missing">فایل پیدا نشد</string>
+    <string name="backup_internal_warning">فایل‌های داخل برنامه با حذف اپ پاک می‌شوند. یک نسخه هم بیرون ذخیره کن.</string>
+    <string name="backup_notification_channel">بکاپ</string>
+    <string name="backup_notification_title">بکاپ خودکار انجام نشد</string>
+    <string name="backup_notification_body">فضای ذخیره‌سازی را بررسی کن و دوباره تلاش کن.</string>
+    <string name="err_backup_magic">فایل بکاپ Vulta نیست</string>
+    <string name="err_backup_version">نسخه این فایل پشتیبانی نمی‌شود</string>
+    <string name="err_backup_corrupt">فایل بکاپ آسیب دیده است</string>
+    <string name="err_backup_wrong_password">رمز بکاپ نادرست است</string>
+    <string name="err_backup_wrong_vault">این بکاپ متعلق به گاوصندوق دیگری است</string>
+    <string name="err_backup_too_large">فایل بیش از حد بزرگ است</string>
+
+    <string name="privacy_title">سیاست حریم خصوصی</string>
+    <string name="privacy_s1_head">داده‌های شما کجا هستند؟</string>
+    <string name="privacy_s1_body">همه‌چیزی که در Vulta ذخیره می‌کنید — آیتم‌ها، کدهای یک‌بارمصرف، دسته‌ها، تگ‌ها و تاریخچه — فقط در حافظه‌ی خصوصی اپ روی همین دستگاه می‌ماند. هیچ سروری، حساب کاربری یا نسخه‌ی ابری در کار نیست. حذف اپ همه‌چیز را پاک می‌کند، از جمله بکاپ‌هایی که داخل خود اپ ذخیره شده‌اند.</string>
+    <string name="privacy_s2_head">بدون ردیابی و بدون آمارگیری</string>
+    <string name="privacy_s2_body">Vulta هیچ سرویس آمارگیری، تبلیغات، گزارش کرش یا سرویس بیرونی دیگری ندارد و هیچ‌وقت به اینترنت «چیزی گزارش نمی‌دهد». مجوز شبکه فقط برای همگام‌سازی دستگاه‌به‌دستگاه روی شبکه‌ی محلی خودتان (در نسخه‌ای بعدی) رزرو شده — و حتی آن‌ موقع هم گاوصندوق شما جایی آپلود نمی‌شود.</string>
+    <string name="privacy_s3_head">داده‌های شما چطور محافظت می‌شوند؟</string>
+    <string name="privacy_s3_body">هر آیتم قبل از ذخیره‌سازی با AES-256 رمز می‌شود. کلید رمزنگاری از رمز اصلی شما (با Argon2id) مشتق می‌شود و علاوه بر آن با سخت‌افزار امن همین دستگاه قفل می‌شود. رمز اصلی شما هیچ‌جا ذخیره نمی‌شود — حتی داخل خود اپ.</string>
+    <string name="privacy_s4_head">مجوزها</string>
+    <string name="privacy_s4_body">دوربین: فقط برای خواندن QR کدهای یک‌بارمصرف؛ تصویر هرگز از دستگاه خارج یا ذخیره نمی‌شود. بیومتریک: فقط برای باز کردن قفل گاوصندوق. اعلان‌ها: فقط یک اطلاع کوتاه اگر بکاپ خودکار شکست بخورد، بدون هیچ محتوای حساسی. دسترسی به مخاطبین، مکان، پیامک یا وضعیت گوشی — هرگز.</string>
+    <string name="privacy_s5_head">پشتیبان‌ها</string>
+    <string name="privacy_s5_body">بکاپ فقط در جایی ساخته می‌شود که خودتان انتخاب می‌کنید: حافظه‌ی همین دستگاه یا فایلی که خروجی می‌گیرید. بکاپ با رمز دلخواه، با همان رمز رمزنگاری می‌شود و می‌توانید آن را با خیال راحت جابه‌جا کنید؛ رمز بکاپ هیچ‌جا ذخیره نمی‌شود.</string>
+    <string name="privacy_s6_head">کارهایی که هرگز نمی‌کنیم</string>
+    <string name="privacy_s6_body">داده نمی‌فروشیم و با کسی به اشتراک نمی‌گذاریم. اپ‌های دیگر، فایل‌ها یا مخاطبین شما را نمی‌خوانیم. هیچ پروفایلی از شما نمی‌سازیم. سورس‌کد اپ عمومی است تا هر کسی بتواند این ادعاها را بررسی کند.</string>
+    <string name="privacy_footer">این متن رفتار نسخه‌ی نصب‌شده روی همین دستگاه را توصیف می‌کند؛ هر تغییری در رفتار، در نسخه‌های بعدی همین‌جا به‌روزرسانی می‌شود.</string>
+</resources>

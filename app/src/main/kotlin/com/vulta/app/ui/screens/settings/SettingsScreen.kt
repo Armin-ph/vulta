@@ -1,0 +1,454 @@
+package com.vulta.app.ui.screens.settings
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.vulta.app.BuildConfig
+import com.vulta.app.R
+import com.vulta.app.data.prefs.AppLanguage
+import com.vulta.app.data.prefs.AppSettings
+import com.vulta.app.data.prefs.ThemeMode
+import com.vulta.app.service.autofill.AutofillStatus
+import com.vulta.app.ui.components.InfoRow
+import com.vulta.app.ui.components.PillChip
+import com.vulta.app.ui.components.PrimaryButton
+import com.vulta.app.ui.components.SectionHeader
+import com.vulta.app.ui.components.ToastKind
+import com.vulta.app.ui.components.VultaCard
+import com.vulta.app.ui.components.VultaSheet
+import com.vulta.app.ui.components.VultaToast
+import com.vulta.app.ui.theme.VultaRadius
+import com.vulta.app.ui.theme.VultaSpacing
+import com.vulta.app.ui.theme.VultaTheme
+
+/**
+ * تب تنظیمات.
+ *
+ * بخش «ظاهر» واقعی است (تم/زبان → DataStore). بخش امنیت فعلاً فقط قفل فوری و
+ * نمایش خط‌مشی را دارد؛ تنظیم دقیق قفل خودکار در فاز ۷ (Security Center) با
+ * UI کامل می‌آید — اینجا فقط مقدار فعلی نمایش داده می‌شود تا دروغ نگوییم.
+ */
+@Composable
+fun SettingsScreen(
+    settings: AppSettings,
+    onThemeChange: (ThemeMode) -> Unit,
+    onLanguageChange: (AppLanguage) -> Unit,
+    onAutofillEnabledChange: (Boolean) -> Unit,
+    onLockAfterAutofillChange: (Boolean) -> Unit,
+    onLockNow: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = VultaTheme.colors
+    var toast by remember { mutableStateOf<Pair<String, ToastKind>?>(null) }
+    var showPrivacy by remember { mutableStateOf(false) }
+    val soonText = stringResource(R.string.common_soon)
+    val context = LocalContext.current
+
+    /*
+     * وضعیت سرویس Autofill فقط با پرسیدن از سیستم معلوم می‌شود، پس هنگام هر
+     * بازگشت به صفحه دوباره خوانده می‌شود (کاربر ممکن است از تنظیمات اندروید
+     * برگردد و Activity دوباره ساخته نشود).
+     */
+    var serviceEnabled by remember { mutableStateOf(AutofillStatus.isEnabled(context)) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                serviceEnabled = AutofillStatus.isEnabled(context)
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(colors.bg)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = VultaSpacing.screenHorizontal)
+    ) {
+        Spacer(Modifier.height(VultaSpacing.m))
+
+        Text(
+            text = stringResource(R.string.settings_title),
+            style = MaterialTheme.typography.titleLarge,
+            color = colors.textPrimary
+        )
+        Text(
+            text = stringResource(R.string.settings_subtitle),
+            style = MaterialTheme.typography.labelSmall,
+            color = colors.textTertiary
+        )
+
+        Spacer(Modifier.height(VultaSpacing.l))
+
+        // ── ظاهر ──
+        SectionHeader(title = stringResource(R.string.settings_group_appearance))
+        Spacer(Modifier.height(VultaSpacing.s))
+
+        VultaCard {
+            Column(modifier = Modifier.padding(VultaSpacing.m)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.Icon(
+                        imageVector = Icons.Rounded.Palette,
+                        contentDescription = null,
+                        tint = colors.textSecondary,
+                        modifier = Modifier.padding(end = VultaSpacing.m)
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_theme),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.textPrimary
+                    )
+                }
+                Spacer(Modifier.height(VultaSpacing.s))
+                Row(horizontalArrangement = Arrangement.spacedBy(VultaSpacing.s)) {
+                    PillChip(
+                        text = stringResource(R.string.settings_theme_system),
+                        selected = settings.themeMode == ThemeMode.SYSTEM,
+                        onClick = { onThemeChange(ThemeMode.SYSTEM) }
+                    )
+                    PillChip(
+                        text = stringResource(R.string.settings_theme_dark),
+                        selected = settings.themeMode == ThemeMode.DARK,
+                        onClick = { onThemeChange(ThemeMode.DARK) }
+                    )
+                    PillChip(
+                        text = stringResource(R.string.settings_theme_light),
+                        selected = settings.themeMode == ThemeMode.LIGHT,
+                        onClick = { onThemeChange(ThemeMode.LIGHT) }
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(VultaSpacing.m))
+
+        VultaCard {
+            Column(modifier = Modifier.padding(VultaSpacing.m)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.Icon(
+                        imageVector = Icons.Rounded.Language,
+                        contentDescription = null,
+                        tint = colors.textSecondary,
+                        modifier = Modifier.padding(end = VultaSpacing.m)
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_language),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.textPrimary
+                    )
+                }
+                Spacer(Modifier.height(VultaSpacing.s))
+                Row(horizontalArrangement = Arrangement.spacedBy(VultaSpacing.s)) {
+                    PillChip(
+                        text = stringResource(R.string.settings_language_system),
+                        selected = settings.language == AppLanguage.SYSTEM,
+                        onClick = { onLanguageChange(AppLanguage.SYSTEM) }
+                    )
+                    PillChip(
+                        text = stringResource(R.string.settings_language_fa),
+                        selected = settings.language == AppLanguage.FA,
+                        onClick = { onLanguageChange(AppLanguage.FA) }
+                    )
+                    PillChip(
+                        text = stringResource(R.string.settings_language_en),
+                        selected = settings.language == AppLanguage.EN,
+                        onClick = { onLanguageChange(AppLanguage.EN) }
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(VultaSpacing.l))
+
+        // ── امنیت ──
+        SectionHeader(title = stringResource(R.string.settings_group_security))
+        Spacer(Modifier.height(VultaSpacing.s))
+
+        VultaCard {
+            Column(modifier = Modifier.padding(VultaSpacing.s)) {
+                InfoRow(
+                    icon = Icons.Rounded.Lock,
+                    title = stringResource(R.string.settings_lock_now),
+                    subtitle = stringResource(R.string.settings_lock_now_sub),
+                    onClick = onLockNow
+                )
+                InfoRow(
+                    icon = Icons.Rounded.Timer,
+                    title = stringResource(R.string.settings_auto_lock),
+                    titleTag = stringResource(R.string.common_soon_tag),
+                    subtitle = autoLockLabel(settings.autoLockMinutes),
+                    onClick = { toast = soonText to ToastKind.INFO }
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = VultaSpacing.s, vertical = VultaSpacing.xs),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    androidx.compose.material3.Icon(
+                        imageVector = Icons.Rounded.Security,
+                        contentDescription = null,
+                        tint = colors.textSecondary,
+                        modifier = Modifier.padding(end = VultaSpacing.m)
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = stringResource(R.string.settings_lock_screen_off),
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = colors.textPrimary
+                            )
+                            Spacer(Modifier.width(VultaSpacing.xs))
+                            Text(
+                                text = stringResource(R.string.common_soon_tag),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = colors.textTertiary
+                            )
+                        }
+                        Text(
+                            text = stringResource(R.string.settings_lock_screen_off_sub),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colors.textSecondary
+                        )
+                    }
+                    // خواندنی است، نه قابل‌تغییر: تنظیم در فاز ۷ قابل ویرایش می‌شود
+                    Switch(
+                        checked = settings.lockOnScreenOff,
+                        onCheckedChange = null,
+                        enabled = false
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(VultaSpacing.l))
+
+        // ── پر کردن خودکار (Autofill) ──
+        SectionHeader(title = stringResource(R.string.settings_group_autofill))
+        Spacer(Modifier.height(VultaSpacing.s))
+
+        VultaCard {
+            Column(modifier = Modifier.padding(VultaSpacing.s)) {
+                InfoRow(
+                    icon = Icons.Rounded.Key,
+                    title = stringResource(R.string.settings_autofill_service),
+                    subtitle = if (serviceEnabled) {
+                        stringResource(R.string.settings_autofill_service_on)
+                    } else {
+                        stringResource(R.string.settings_autofill_service_off)
+                    },
+                    onClick = {
+                        val intent = AutofillStatus.requestIntent(context)
+                        val opened = runCatching { context.startActivity(intent) }.isSuccess
+                        if (!opened) {
+                            val message = context.getString(R.string.settings_autofill_no_settings)
+                            toast = message to ToastKind.ERROR
+                        }
+                    }
+                )
+
+                SwitchRow(
+                    icon = Icons.Rounded.Key,
+                    title = stringResource(R.string.settings_autofill_enabled),
+                    subtitle = stringResource(R.string.settings_autofill_enabled_sub),
+                    checked = settings.autofillEnabled,
+                    onCheckedChange = onAutofillEnabledChange
+                )
+
+                SwitchRow(
+                    icon = Icons.Rounded.Lock,
+                    title = stringResource(R.string.settings_lock_after_autofill),
+                    subtitle = stringResource(R.string.settings_lock_after_autofill_sub),
+                    checked = settings.lockAfterAutofill,
+                    onCheckedChange = onLockAfterAutofillChange
+                )
+            }
+        }
+
+        Spacer(Modifier.height(VultaSpacing.l))
+
+        // ── درباره ──
+        SectionHeader(title = stringResource(R.string.settings_group_about))
+        Spacer(Modifier.height(VultaSpacing.s))
+
+        VultaCard {
+            Column(modifier = Modifier.padding(VultaSpacing.s)) {
+                InfoRow(
+                    icon = Icons.Rounded.Info,
+                    title = stringResource(R.string.app_name),
+                    subtitle = stringResource(
+                        R.string.settings_version,
+                        BuildConfig.VERSION_NAME,
+                        BuildConfig.VERSION_CODE
+                    )
+                )
+                InfoRow(
+                    icon = Icons.Rounded.Info,
+                    title = stringResource(R.string.settings_privacy),
+                    subtitle = stringResource(R.string.settings_privacy_sub),
+                    onClick = { showPrivacy = true }
+                )
+            }
+        }
+
+        Spacer(Modifier.height(VultaSpacing.l))
+
+        Text(
+            text = stringResource(R.string.settings_offline_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.textTertiary,
+            modifier = Modifier.padding(horizontal = VultaSpacing.s)
+        )
+
+        Spacer(Modifier.height(VultaSpacing.xxl))
+    }
+
+    VultaToast(
+        message = toast?.first,
+        kind = toast?.second ?: ToastKind.INFO,
+        onDismissed = { toast = null }
+    )
+
+    if (showPrivacy) {
+        PrivacyPolicySheet(onDismiss = { showPrivacy = false })
+    }
+}
+
+/**
+ * سیاست حریم خصوصی — متن واقعی رفتار اپ، نه ادعا.
+ * در `values*/strings.xml` نگه داشته می‌شود تا با زبان UI عوض شود.
+ */
+@Composable
+private fun PrivacyPolicySheet(onDismiss: () -> Unit) {
+    val scroll = rememberScrollState()
+
+    VultaSheet(title = stringResource(R.string.privacy_title), onDismiss = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = 460.dp)
+                .verticalScroll(scroll),
+            verticalArrangement = Arrangement.spacedBy(VultaSpacing.m)
+        ) {
+            PrivacySection(stringResource(R.string.privacy_s1_head), stringResource(R.string.privacy_s1_body))
+            PrivacySection(stringResource(R.string.privacy_s2_head), stringResource(R.string.privacy_s2_body))
+            PrivacySection(stringResource(R.string.privacy_s3_head), stringResource(R.string.privacy_s3_body))
+            PrivacySection(stringResource(R.string.privacy_s4_head), stringResource(R.string.privacy_s4_body))
+            PrivacySection(stringResource(R.string.privacy_s5_head), stringResource(R.string.privacy_s5_body))
+            PrivacySection(stringResource(R.string.privacy_s6_head), stringResource(R.string.privacy_s6_body))
+            Text(
+                text = stringResource(R.string.privacy_footer),
+                style = MaterialTheme.typography.bodySmall,
+                color = VultaTheme.colors.textTertiary
+            )
+        }
+
+        Spacer(Modifier.height(VultaSpacing.m))
+
+        PrimaryButton(
+            text = stringResource(R.string.common_close),
+            onClick = onDismiss,
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@Composable
+private fun PrivacySection(head: String, body: String) {
+    Column {
+        Text(
+            text = head,
+            style = MaterialTheme.typography.titleSmall,
+            color = VultaTheme.colors.textPrimary
+        )
+        Spacer(Modifier.height(VultaSpacing.xs))
+        Text(
+            text = body,
+            style = MaterialTheme.typography.bodySmall,
+            color = VultaTheme.colors.textSecondary
+        )
+    }
+}
+
+@Composable
+private fun autoLockLabel(minutes: Int): String = when {
+    minutes <= 0 -> stringResource(R.string.settings_auto_lock_instant)
+    else -> stringResource(R.string.settings_auto_lock_minutes, minutes)
+}
+
+/** ردیف سوییچ — تکرار الگوی امنیت، بدون کپی‌کردن `Switch` در هر بخش. */
+@Composable
+private fun SwitchRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    val colors = VultaTheme.colors
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = VultaSpacing.s, vertical = VultaSpacing.xs),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        androidx.compose.material3.Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = colors.textSecondary,
+            modifier = Modifier.padding(end = VultaSpacing.m)
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.textPrimary
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.textSecondary
+            )
+        }
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  آیکون کوچک اعلان — باید تک‌رنگ و ساده باشد (اندروید آن را سفید می‌کند).
+  همان قفل سپر مانندی که در آیکون اپ هست، بدون جزئیات.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,2.5L4.5,5.5v6.2c0,4.6 3.1,8.6 7.5,9.8c4.4,-1.2 7.5,-5.2 7.5,-9.8V5.5L12,2.5zM12,5.1l4.9,2v4.6c0,3.3 -2,6.2 -4.9,7.3c-2.9,-1.1 -4.9,-4 -4.9,-7.3V7.1L12,5.1z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11.1,10.2h1.8v3.2h-1.8zM11.1,14.6h1.8v1.9h-1.8z" />
+</vector>

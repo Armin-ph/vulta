@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vulta</string>
+    <string name="app_tagline">Secure Digital Vault</string>
+
+    <string name="cd_app_logo">Vulta logo</string>
+
+    <!-- Stage 0 — project skeleton -->
+    <string name="stage_badge">Stage 0</string>
+    <string name="stage_title">Project skeleton is ready</string>
+    <string name="stage_body">Project structure, theme, Persian typography and basic navigation are in place. The cryptographic core comes next.</string>
+
+    <string name="stage_theme">Appearance</string>
+    <string name="stage_theme_system">System</string>
+    <string name="stage_theme_dark">Dark</string>
+    <string name="stage_theme_light">Light</string>
+
+    <string name="stage_language">Language</string>
+    <string name="stage_language_system">System</string>
+    <string name="stage_language_fa">فارسی</string>
+    <string name="stage_language_en">English</string>
+
+    <string name="stage_next_title">What comes next</string>
+    <string name="stage_next_1">Cryptographic core: Argon2id, AES-256-GCM, key management</string>
+    <string name="stage_next_2">Database and repositories</string>
+    <string name="stage_next_3">Session, auto-lock and unlock screen</string>
+    <string name="stage_next_4">Design system and main screens</string>
+
+    <string name="stage_footer">Version %1$s</string>
+
+    <!-- Common -->
+    <string name="common_cancel">Cancel</string>
+    <string name="common_show_password">Show password</string>
+
+    <!-- Errors -->
+    <string name="err_password_short">Use at least 10 characters.</string>
+    <string name="err_password_long">That password is too long (max 256).</string>
+    <string name="err_password_common">This password is too common. Pick something unique.</string>
+    <string name="err_password_repeated">A single repeated character is not a password.</string>
+    <string name="err_password_digits">Digits only is not enough. Add letters.</string>
+    <string name="err_password_mismatch">The two passwords do not match.</string>
+    <string name="err_wrong_password">Incorrect master password.</string>
+    <string name="err_locked_out">Too many attempts. Please wait.</string>
+    <string name="err_corrupted_vault">The vault data cannot be read.</string>
+    <string name="err_biometric_invalidated">Biometrics changed. Unlock with your master password.</string>
+    <string name="err_biometric_unavailable">Biometric unlock is not set up on this device.</string>
+    <string name="err_biometric_failed">Biometric check failed. Try again.</string>
+    <string name="err_kdf_unavailable">Secure key derivation is not supported on this device.</string>
+    <string name="err_storage">Could not write to storage. Check free space.</string>
+    <string name="err_crypto">Decryption failed.</string>
+    <string name="err_no_vault">No vault exists yet.</string>
+    <string name="err_invalid_input">Invalid input.</string>
+    <string name="err_locked">The vault is locked.</string>
+    <string name="err_already_exists">A vault already exists.</string>
+
+    <!-- Setup -->
+    <string name="setup_intro_title">Your private vault</string>
+    <string name="setup_intro_body">Everything stays on this device. No account, no cloud, no tracking.</string>
+    <string name="setup_intro_b1">AES-256 encryption for every entry</string>
+    <string name="setup_intro_b2">Argon2id protects your master password</string>
+    <string name="setup_intro_b3">Nothing leaves your phone</string>
+    <string name="setup_intro_start">Get started</string>
+    <string name="setup_intro_footnote">You will create a master password and a recovery key next.</string>
+
+    <string name="setup_password_title">Master password</string>
+    <string name="setup_password_subtitle">This is the only password you need to remember. It cannot be recovered — keep your recovery key safe.</string>
+    <string name="setup_password_label">Master password</string>
+    <string name="setup_password_confirm">Repeat password</string>
+    <string name="setup_password_create">Create vault</string>
+    <string name="setup_password_creating">Creating…</string>
+    <string name="setup_password_hint">At least 10 characters. A passphrase of a few words works well.</string>
+    <string name="check_min_length">At least 10 characters</string>
+    <string name="check_not_common">Not a common password</string>
+    <string name="check_mixed">Letters and digits, or a long passphrase</string>
+
+    <string name="setup_recovery_title">Recovery key</string>
+    <string name="setup_recovery_subtitle">If you forget the master password, this key is the only way back in.</string>
+    <string name="setup_recovery_copy">Copy</string>
+    <string name="setup_recovery_copied">Copied</string>
+    <string name="setup_recovery_ack">I wrote down my recovery key and stored it somewhere safe.</string>
+    <string name="setup_recovery_warning">Never share it and never keep it in a screenshot or a note app.</string>
+    <string name="setup_recovery_continue">Continue</string>
+
+    <string name="setup_biometric_title">Faster unlock</string>
+    <string name="setup_biometric_subtitle">Use your fingerprint to open the vault without typing the master password.</string>
+    <string name="setup_biometric_prompt_subtitle">Confirm to enable fingerprint unlock</string>
+    <string name="setup_biometric_enable">Enable fingerprint unlock</string>
+    <string name="setup_biometric_skip">Not now</string>
+    <string name="setup_biometric_unavailable">No fingerprint is enrolled on this device. You can enable this later in Settings.</string>
+
+    <string name="biometric_prompt_title">Unlock Vulta</string>
+
+    <!-- Unlock -->
+    <string name="unlock_title">Vault locked</string>
+    <string name="unlock_subtitle">Enter your master password to continue</string>
+    <string name="unlock_password_label">Master password</string>
+    <string name="unlock_button">Unlock</string>
+    <string name="unlock_biometric">Use fingerprint</string>
+    <string name="unlock_biometric_subtitle">Confirm your identity</string>
+    <string name="unlock_forgot">Forgot password? Use recovery key</string>
+    <string name="unlock_locked_for">Too many attempts. Try again in %1$d s</string>
+
+    <string name="recovery_dialog_title">Recovery key</string>
+    <string name="recovery_dialog_body">Enter your recovery key and choose a new master password. Your existing entries stay untouched.</string>
+    <string name="recovery_dialog_key_label">Recovery key</string>
+    <string name="recovery_dialog_new_password">New master password</string>
+    <string name="recovery_dialog_action">Recover</string>
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_vault">Vault</string>
+    <string name="tab_tools">Tools</string>
+    <string name="tab_settings">Settings</string>
+    <string name="common_soon">Coming in a later phase</string>
+    <string name="common_soon_tag">(Soon)</string>
+
+    <!-- Home -->
+    <string name="home_score_title">Security score</string>
+    <string name="home_score_empty">Add your first entry</string>
+    <string name="home_score_excellent">Excellent — keep it up</string>
+    <string name="home_score_good">Good, a few things to fix</string>
+    <string name="home_score_fair">Needs work</string>
+    <string name="home_score_poor">At risk</string>
+    <string name="home_score_short">Score %1$d</string>
+    <string name="home_items_count">%1$d items</string>
+    <string name="home_needs_attention">%1$d items need attention</string>
+    <string name="home_quick_access">Quick access</string>
+    <string name="home_tile_vault">My Vault</string>
+    <string name="home_tile_sync">Device Sync</string>
+    <string name="home_tile_backup">Local Backup</string>
+    <string name="home_tile_security">Security</string>
+    <string name="home_tile_tools">Password Tools</string>
+    <string name="home_tile_totp">Authenticator</string>
+    <string name="home_lock_now">Lock now</string>
+    <string name="home_unlocked_hint">Vault is unlocked. It locks automatically when you leave the app.</string>
+    <string name="home_soon">Soon</string>
+
+    <!-- Vault -->
+    <string name="vault_title">My Vault</string>
+    <string name="vault_items_count">%1$d items</string>
+    <string name="vault_search">Search in vault…</string>
+    <string name="vault_favorites">Favorites</string>
+    <string name="vault_filter_all">All</string>
+    <string name="vault_empty_title">Nothing saved yet</string>
+    <string name="vault_empty_body">Your first entry will appear here, encrypted on this device.</string>
+    <string name="vault_empty_action">Add first entry</string>
+    <string name="vault_no_match_title">Nothing found</string>
+    <string name="vault_no_match_body">Try a different word or clear the filters.</string>
+    <string name="vault_add">Add entry</string>
+    <string name="vault_untitled">Untitled</string>
+    <string name="vault_action_edit">Edit</string>
+    <string name="vault_action_favorite">Add to favorites</string>
+    <string name="vault_action_unfavorite">Remove from favorites</string>
+    <string name="vault_action_trash">Move to trash</string>
+    <string name="vault_trash_confirm_title">Move to trash?</string>
+    <string name="vault_trash_confirm_body">The item stays in the trash for 30 days, then it is deleted for good.</string>
+    <string name="vault_trashed">Moved to trash</string>
+
+    <!-- Types -->
+    <string name="type_website">Websites</string>
+    <string name="type_email">Emails</string>
+    <string name="type_social">Social</string>
+    <string name="type_banking">Banking</string>
+    <string name="type_server">Servers</string>
+    <string name="type_ssh">SSH / FTP</string>
+    <string name="type_wifi">Wi-Fi</string>
+    <string name="type_license">Licenses</string>
+    <string name="type_api_key">API keys</string>
+    <string name="type_note">Notes</string>
+    <string name="type_identity">Identities</string>
+    <string name="type_custom">Custom</string>
+
+    <!-- Tools -->
+    <string name="tools_title">Tools</string>
+    <string name="tools_subtitle">Everything that helps you stay secure</string>
+    <string name="tools_generator">Password generator</string>
+    <string name="tools_totp">Authenticator</string>
+    <string name="tools_categories">Categories</string>
+    <string name="tools_sync">Device sync</string>
+    <string name="tools_trash">Trash</string>
+    <string name="tools_qr">QR pairing</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Security, data and appearance</string>
+    <string name="settings_group_appearance">Appearance</string>
+    <string name="settings_group_security">Security</string>
+    <string name="settings_group_about">About</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System</string>
+    <string name="settings_language_fa">فارسی</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_lock_now">Lock now</string>
+    <string name="settings_lock_now_sub">Clears the key from memory right away</string>
+    <string name="settings_auto_lock">Auto lock</string>
+    <string name="settings_auto_lock_instant">Immediately after leaving the app</string>
+    <string name="settings_auto_lock_minutes">After %1$d minutes in background</string>
+    <string name="settings_lock_screen_off">Lock when the screen turns off</string>
+    <string name="settings_lock_screen_off_sub">Recommended. Editable in Security Center.</string>
+    <string name="settings_version">Version %1$s (build %2$d)</string>
+    <string name="settings_privacy">Privacy policy</string>
+    <string name="settings_privacy_sub">Offline only — no data leaves this device</string>
+    <string name="settings_offline_note">Vulta has no account, no cloud and no analytics. Your master password never leaves this device.</string>
+    <!-- Design system preview (debug) -->
+    <string name="design_preview_title">Design system preview</string>
+    <string name="design_buttons">Buttons</string>
+    <string name="design_inputs">Inputs</string>
+    <string name="design_chips">Chips and tags</string>
+    <string name="design_cards">Cards</string>
+    <string name="design_indicators">Indicators</string>
+    <string name="design_empty">Empty state</string>
+    <string name="design_sample">Sample</string>
+    <string name="design_label">Label</string>
+    <string name="design_placeholder">Placeholder</string>
+    <string name="design_password">Password</string>
+    <string name="design_support">Supporting text</string>
+    <string name="design_error">Error field</string>
+    <string name="design_error_text">This value is not valid</string>
+    <!-- Common (phase 5) -->
+    <string name="common_save">Save</string>
+    <string name="common_saving">Saving…</string>
+    <string name="common_close">Close</string>
+
+    <!-- Fields -->
+    <string name="field_title">Title</string>
+    <string name="field_username">Username</string>
+    <string name="field_password">Password</string>
+    <string name="field_url">Website</string>
+    <string name="field_email">Email</string>
+    <string name="field_phone">Phone</string>
+    <string name="field_notes">Notes</string>
+    <string name="field_category">Category</string>
+    <string name="field_category_none">No category</string>
+    <string name="field_tags">Tags</string>
+    <string name="field_tags_hint">Separate with commas</string>
+    <string name="field_provider">Provider</string>
+    <string name="field_imap_host">IMAP host</string>
+    <string name="field_smtp_host">SMTP host</string>
+    <string name="field_platform">Platform</string>
+    <string name="field_handle">Handle</string>
+    <string name="field_recovery_email">Recovery email</string>
+    <string name="field_bank_name">Bank</string>
+    <string name="field_card_number">Card number</string>
+    <string name="field_iban">IBAN / Account</string>
+    <string name="field_cvv">CVV2</string>
+    <string name="field_card_expiry">Expiry</string>
+    <string name="field_holder_name">Card holder</string>
+    <string name="field_host">Host</string>
+    <string name="field_port">Port</string>
+    <string name="field_protocol">Protocol</string>
+    <string name="field_private_key">Private key</string>
+    <string name="field_passphrase">Passphrase</string>
+    <string name="field_ssid">Network name (SSID)</string>
+    <string name="field_security">Security</string>
+    <string name="field_hidden_network">Hidden network</string>
+    <string name="field_product">Product</string>
+    <string name="field_license_key">License key</string>
+    <string name="field_licensed_to">Licensed to</string>
+    <string name="field_expiry_date">Expiry date</string>
+    <string name="field_service">Service</string>
+    <string name="field_key_id">Key ID</string>
+    <string name="field_secret_key">Secret key</string>
+    <string name="field_endpoint">Endpoint</string>
+    <string name="field_content">Content</string>
+    <string name="field_first_name">First name</string>
+    <string name="field_last_name">Last name</string>
+    <string name="field_national_id">National ID</string>
+    <string name="field_birth_date">Birth date</string>
+    <string name="field_address">Address</string>
+
+    <!-- Editor -->
+    <string name="editor_new_title">New entry</string>
+    <string name="editor_edit_title">Edit entry</string>
+    <string name="editor_not_found">This entry no longer exists.</string>
+    <string name="editor_title_required">A title is required</string>
+    <string name="editor_generate">Generate password</string>
+    <string name="editor_custom_fields">Extra fields</string>
+    <string name="editor_add_field">Add field</string>
+    <string name="editor_field_label">Label</string>
+    <string name="editor_field_value">Value</string>
+    <string name="editor_field_sensitive">Sensitive (hidden in the list)</string>
+    <string name="editor_favorite">Add to favorites</string>
+    <string name="editor_save">Save entry</string>
+    <string name="editor_type_change_hint">Changing the type hides the other type\'s fields but keeps them saved.</string>
+    <string name="editor_discard_title">Unsaved changes</string>
+    <string name="editor_discard_body">You have changes that are not saved yet.</string>
+    <string name="editor_discard">Discard</string>
+    <string name="editor_keep_editing">Keep editing</string>
+
+    <!-- Detail -->
+    <string name="detail_copy">Copy</string>
+    <string name="detail_copied">Copied — clears in 30 seconds</string>
+    <string name="detail_copy_failed">Could not copy</string>
+    <string name="detail_edit">Edit</string>
+    <string name="detail_open_site">Open website</string>
+    <string name="detail_updated_at">Last change: %1$s ago</string>
+    <string name="link_blocked_title">Link blocked</string>
+    <string name="link_blocked_body">This entry contains a %1$s: link. Only web links (http/https) can be opened.</string>
+    <string name="link_suspicious_title">Suspicious address</string>
+    <string name="link_suspicious_body">The address %1$s mixes alphabets that look alike and may be an imitation. Open it anyway?</string>
+    <string name="link_open_anyway">Open anyway</string>
+
+    <!-- Categories -->
+    <string name="categories_new">New</string>
+    <string name="categories_rename">Rename category</string>
+    <string name="categories_name">Name</string>
+    <string name="categories_delete">Delete</string>
+    <string name="categories_delete_title">Delete category?</string>
+    <string name="categories_delete_body">«%1$s» will be deleted. Its entries stay in the vault without a category.</string>
+    <string name="categories_system_locked">Built-in categories cannot be deleted.</string>
+
+    <!-- Trash -->
+    <string name="trash_count">%1$d items</string>
+    <string name="trash_days_left">%1$d days left</string>
+    <string name="trash_restore">Restore</string>
+    <string name="trash_purge">Delete forever</string>
+    <string name="trash_purge_title">Delete forever?</string>
+    <string name="trash_purge_body">This cannot be undone.</string>
+    <string name="trash_empty_title">Trash is empty</string>
+    <string name="trash_empty_body">Deleted entries stay here for 30 days before they are removed.</string>
+    <string name="trash_empty_action">Empty trash</string>
+    <string name="trash_empty_confirm_title">Empty the trash?</string>
+    <string name="trash_empty_confirm_body">All %1$d entries will be deleted forever.</string>
+    <string name="trash_empty_confirm">Delete all</string>
+
+    <!-- Vault list (sort/search) -->
+    <string name="vault_sort">Sort</string>
+    <string name="vault_sort_name">Name</string>
+    <string name="vault_sort_newest">Newest</string>
+    <string name="vault_sort_oldest">Oldest</string>
+
+    <!-- Tools (phase 6) -->
+    <string name="common_back">Back</string>
+    <string name="tools_generator_desc">Create strong passwords and passphrases</string>
+    <string name="tools_totp_desc">Two-factor codes, fully offline</string>
+    <string name="tools_qr_desc">Add a code by scanning a QR</string>
+    <string name="tools_security">Security check</string>
+    <string name="tools_security_desc">Find weak, reused and old passwords</string>
+
+    <!-- Autofill (phase 8) -->
+    <string name="autofill_service_label">Vulta</string>
+    <string name="autofill_unlock_dataset_title">Unlock Vulta</string>
+    <string name="autofill_unlock_dataset_subtitle">Unlock to fill this form</string>
+    <string name="autofill_unlock_title">Unlock to fill</string>
+    <string name="autofill_unlock_body">Vulta will fill the form for %1$s</string>
+    <string name="autofill_unknown_target">this app</string>
+    <string name="autofill_reason_subdomain">same site, subdomain</string>
+    <string name="autofill_reason_app">matched by app name — domain not verified</string>
+    <string name="autofill_reason_no_domain">no domain to verify</string>
+    <string name="autofill_reason_otp">one-time code included</string>
+    <string name="autofill_reason_no_username">no username saved</string>
+    <string name="settings_group_autofill">Autofill</string>
+    <string name="settings_autofill_service">Android autofill service</string>
+    <string name="settings_autofill_service_on">Vulta is set as the autofill service</string>
+    <string name="settings_autofill_service_off">Not enabled — tap to turn on</string>
+    <string name="settings_autofill_no_settings">Autofill settings could not be opened on this device</string>
+    <string name="settings_autofill_enabled">Offer to fill forms</string>
+    <string name="settings_autofill_enabled_sub">Off means Vulta stays silent in other apps</string>
+    <string name="settings_lock_after_autofill">Lock after filling</string>
+    <string name="settings_lock_after_autofill_sub">The vault locks again as soon as the form is filled</string>
+
+    <!-- Password generator -->
+    <string name="generator_mode_random">Password</string>
+    <string name="generator_mode_passphrase">Passphrase</string>
+    <string name="generator_regenerate">Another one</string>
+    <string name="generator_length">Length</string>
+    <string name="generator_length_value">%1$d characters</string>
+    <string name="generator_uppercase">Uppercase (A-Z)</string>
+    <string name="generator_lowercase">Lowercase (a-z)</string>
+    <string name="generator_digits">Numbers (0-9)</string>
+    <string name="generator_symbols">Symbols (!@#$)</string>
+    <string name="generator_avoid_ambiguous">Avoid look-alike characters (0O1lI)</string>
+    <string name="generator_words">Words</string>
+    <string name="generator_separator">Separator</string>
+    <string name="generator_capitalize">Capitalize each word</string>
+    <string name="generator_append_digits">Add a two-digit number</string>
+    <string name="generator_append_symbol">Add a symbol</string>
+    <string name="generator_strength_detail">~%1$d bits · cracked in about %2$s</string>
+    <string name="generator_wordlist_fallback">Word list did not load fully (%1$d words). The strength shown is real — it is just lower.</string>
+    <string name="generator_use_in_item">Use in an entry</string>
+    <string name="generator_save_in_vault">Save in vault</string>
+
+    <!-- Strength labels and crack time -->
+    <string name="strength_very_weak">Very weak</string>
+    <string name="strength_weak">Weak</string>
+    <string name="strength_fair">Fair</string>
+    <string name="strength_strong">Strong</string>
+    <string name="strength_very_strong">Very strong</string>
+    <string name="crack_seconds">seconds</string>
+    <string name="crack_minutes">minutes</string>
+    <string name="crack_hours">hours</string>
+    <string name="crack_days">days</string>
+    <string name="crack_months">months</string>
+    <string name="crack_years">years</string>
+    <string name="crack_centuries">centuries</string>
+    <string name="crack_unreachable">practically impossible</string>
+
+    <!-- Authenticator -->
+    <string name="totp_add">Add</string>
+    <string name="totp_added">Account added</string>
+    <string name="totp_copied">Code copied — clears in 30 seconds</string>
+    <string name="totp_accounts_count">%1$d accounts</string>
+    <string name="totp_empty_title">No accounts yet</string>
+    <string name="totp_empty_body">Scan a QR or add the secret by hand to keep your two-factor codes here.</string>
+    <string name="totp_scan">Scan QR</string>
+    <string name="totp_enter_manually">Enter manually</string>
+    <string name="totp_manual_title">Add account</string>
+    <string name="totp_field_issuer">Service (e.g. Google)</string>
+    <string name="totp_field_account">Account (email / username)</string>
+    <string name="totp_field_secret">Secret key (Base32)</string>
+    <string name="totp_field_secret_hint">e.g. JBSWY3DPEHPK3PXP</string>
+    <string name="totp_advanced">Advanced</string>
+    <string name="totp_hide_advanced">Hide advanced</string>
+    <string name="totp_seconds_short">%1$d s</string>
+    <string name="totp_delete">Delete</string>
+    <string name="totp_delete_title">Delete this account?</string>
+    <string name="totp_delete_body">“%1$s” will be removed and stops producing codes. You would have to add it again later.</string>
+    <string name="totp_error_secret">That secret key is not valid (Base32 required).</string>
+    <string name="totp_error_name">A service or account name is required.</string>
+    <string name="totp_error_type">Only time-based codes (TOTP) are supported.</string>
+    <string name="totp_error_qr">That QR code was not an authenticator code.</string>
+
+    <!-- QR scanner -->
+    <string name="qr_title">Scan QR</string>
+    <string name="qr_hint">Put the QR code inside the frame</string>
+    <string name="qr_privacy">The camera image never leaves your device</string>
+    <string name="qr_torch">Flash</string>
+    <string name="qr_permission_needed">Scanning a QR code needs the camera.</string>
+    <string name="qr_permission_denied">Camera permission was not granted. You can still use “Enter manually”.</string>
+    <string name="qr_grant">Allow camera</string>
+
+    <!-- Security Center (phase 7) -->
+    <string name="security_title">Security</string>
+    <string name="security_last_checked">Last check: %1$s</string>
+    <string name="security_refresh">Refresh</string>
+    <string name="security_time_now">just now</string>
+    <string name="security_time_minutes">%1$d min ago</string>
+    <string name="security_time_hours">%1$d h ago</string>
+    <string name="security_time_days">%1$d d ago</string>
+    <string name="security_score_fraction">%1$d / 100</string>
+    <string name="security_evaluated">%1$d entries checked</string>
+    <string name="security_band_excellent">Excellent</string>
+    <string name="security_band_good">Good</string>
+    <string name="security_band_fair">Needs work</string>
+    <string name="security_band_poor">Poor</string>
+    <string name="security_band_empty">Nothing to check yet</string>
+    <string name="security_issue_weak">Weak</string>
+    <string name="security_issue_reused">Reused</string>
+    <string name="security_issue_old">Old</string>
+    <string name="security_issue_duplicate">Duplicate</string>
+    <string name="security_issue_no_2fa">No 2FA</string>
+    <string name="security_healthy">Healthy</string>
+    <string name="security_reason_weak">Password is weak — about %2$d bits (−%1$d)</string>
+    <string name="security_reason_reused">Also used in %1$d other entries (−%2$d)</string>
+    <string name="security_reason_old">Not changed for %1$d days (−%2$d)</string>
+    <string name="security_reason_duplicate">Same as “%1$s” (−%2$d)</string>
+    <string name="security_reason_no_2fa">No two-factor set up (−%1$d)</string>
+    <string name="security_item_score">Score %1$d</string>
+    <string name="security_suggestions">Suggestions</string>
+    <string name="security_fix">Fix</string>
+    <string name="security_filter_all">All</string>
+    <string name="security_filter_showing">Showing %1$d</string>
+    <string name="security_healthy_count">%1$d healthy</string>
+    <string name="security_empty_title">Nothing to check yet</string>
+    <string name="security_empty_body">Add your first entry and this page will score it.</string>
+    <string name="security_empty_action">Go to vault</string>
+    <string name="security_empty_hint">The score stays 0 until there is at least one entry with a password.</string>
+    <string name="security_all_clear_title">All clear</string>
+    <string name="security_all_clear_body">No weak, reused or old passwords found.</string>
+    <string name="security_weaklist_warning">Common-password list did not load fully (%1$d entries) — weak detection is narrower than usual.</string>
+    <string name="security_tile_sub">Check weak passwords</string>
+
+    <string name="backup_title">Local backup</string>
+    <string name="backup_subtitle">Encrypted, on this device</string>
+    <string name="backup_tile_sub">Encrypted copies</string>
+    <string name="backup_last_title">Last backup</string>
+    <string name="backup_last_none">No backup yet</string>
+    <string name="backup_last_never_body">Create one before anything goes wrong.</string>
+    <string name="backup_last_meta">%1$s · %2$d items</string>
+    <string name="backup_cta_create">Back up now</string>
+    <string name="backup_section_schedule">Automatic backup</string>
+    <string name="backup_auto_title">Daily backup</string>
+    <string name="backup_auto_desc">Runs after the first unlock of the day, inside the private app storage.</string>
+    <string name="backup_retention_title">Keep versions</string>
+    <string name="backup_retention_value">%1$d versions</string>
+    <string name="backup_section_files">Backups in this app</string>
+    <string name="backup_empty_files">No file saved yet</string>
+    <string name="backup_empty_files_body">Use “Back up now” to create the first one.</string>
+    <string name="backup_action_restore_file">Restore from file</string>
+    <string name="backup_action_verify_file">Check backup health</string>
+    <string name="backup_create_title">New backup</string>
+    <string name="backup_mode_device">Device key</string>
+    <string name="backup_mode_device_desc">Fast; works only with this vault.</string>
+    <string name="backup_mode_password">Custom password</string>
+    <string name="backup_mode_password_desc">Portable to another phone and long-term archive.</string>
+    <string name="backup_password_label">Backup password</string>
+    <string name="backup_password_confirm">Repeat password</string>
+    <string name="backup_password_mismatch">Passwords do not match</string>
+    <string name="backup_password_hint">At least 8 characters; it cannot be recovered.</string>
+    <string name="backup_password_never_stored">The password is never stored anywhere.</string>
+    <string name="backup_save_external">Save to a place I choose</string>
+    <string name="backup_save_internal">Save in app storage</string>
+    <string name="backup_created_toast">Backup created</string>
+    <string name="backup_exported_toast">Backup saved</string>
+    <string name="backup_saved_internal_toast">Saved in app storage</string>
+    <string name="backup_deleted_toast">Backup deleted</string>
+    <string name="backup_preview_title">Backup details</string>
+    <string name="backup_preview_created">Created</string>
+    <string name="backup_preview_items">Items</string>
+    <string name="backup_preview_totp">One-time codes</string>
+    <string name="backup_preview_app">App version</string>
+    <string name="backup_preview_mode">Encryption</string>
+    <string name="backup_preview_contains_keys">Contains vault keys — unlocks with its own password.</string>
+    <string name="backup_preview_no_keys">Works only with this vault.</string>
+    <string name="backup_preview_other_vault">This file belongs to another vault.</string>
+    <string name="backup_policy_title">How to restore</string>
+    <string name="backup_policy_replace">Replace everything</string>
+    <string name="backup_policy_replace_desc">All current data is deleted and replaced by the backup.</string>
+    <string name="backup_policy_merge">Merge</string>
+    <string name="backup_policy_merge_desc">Only newer items are added; current data stays.</string>
+    <string name="backup_restore_confirm">Restore</string>
+    <string name="backup_restore_warning">A safety copy of the current state is made first.</string>
+    <string name="backup_restore_done">Restore finished</string>
+    <string name="backup_restore_locked_note">Unlock again to see the data.</string>
+    <string name="backup_report_added_label">Added</string>
+    <string name="backup_report_updated_label">Updated</string>
+    <string name="backup_report_kept_label">Untouched</string>
+    <string name="backup_report_totp_label">One-time codes</string>
+    <string name="backup_report_keys_changed">The master password of that backup now applies.</string>
+    <string name="backup_report_emergency">Safety copy: %1$s</string>
+    <string name="backup_verify_ok">Backup is healthy</string>
+    <string name="backup_verify_failed">Backup is not healthy</string>
+    <string name="backup_verify_title">Check result</string>
+    <string name="backup_verify_header">Metadata hash</string>
+    <string name="backup_verify_decrypt">Decryption</string>
+    <string name="backup_verify_payload">Content hash</string>
+    <string name="backup_verify_shape">Structure</string>
+    <string name="backup_verify_sample">Item sampling</string>
+    <string name="backup_verify_skipped">Verified on first unlock</string>
+    <string name="backup_ok">OK</string>
+    <string name="backup_failed">Failed</string>
+    <string name="backup_delete_title">Delete backup</string>
+    <string name="backup_delete_body">Delete “%1$s”?</string>
+    <string name="backup_delete_confirm">Delete</string>
+    <string name="backup_record_auto">automatic</string>
+    <string name="backup_record_manual">manual</string>
+    <string name="backup_record_missing">File not found</string>
+    <string name="backup_internal_warning">Files inside the app are deleted if you uninstall it. Save an extra copy elsewhere.</string>
+    <string name="backup_notification_channel">Backups</string>
+    <string name="backup_notification_title">Automatic backup failed</string>
+    <string name="backup_notification_body">Check free storage and try again.</string>
+    <string name="err_backup_magic">Not a Vulta backup file</string>
+    <string name="err_backup_version">This backup version is not supported</string>
+    <string name="err_backup_corrupt">The backup file is damaged</string>
+    <string name="err_backup_wrong_password">Incorrect backup password</string>
+    <string name="err_backup_wrong_vault">This backup belongs to another vault</string>
+    <string name="err_backup_too_large">File is too large</string>
+
+    <string name="privacy_title">Privacy policy</string>
+    <string name="privacy_s1_head">Where your data lives</string>
+    <string name="privacy_s1_body">Everything you save in Vulta — items, one-time codes, categories, tags and history — stays in the app\'s private storage on this device only. There is no server, no account and no cloud copy. Uninstalling the app removes all of it, including backups saved inside the app.</string>
+    <string name="privacy_s2_head">No tracking, no analytics</string>
+    <string name="privacy_s2_body">Vulta contains no analytics, ads, crash reporters or any third-party service. The app never phones home. The network permission is reserved for device-to-device sync on your local network in a future release — even then, your vault is never uploaded anywhere.</string>
+    <string name="privacy_s3_head">How your data is protected</string>
+    <string name="privacy_s3_body">Every item is encrypted with AES-256 before it touches storage. The encryption key is derived from your master password (Argon2id) and additionally locked with the secure hardware of this device. Your master password is never stored anywhere — not even inside the app.</string>
+    <string name="privacy_s4_head">Permissions</string>
+    <string name="privacy_s4_body">Camera: only to scan one-time-code QR codes; the image never leaves the device. Biometrics: only to unlock the vault. Notifications: only a short alert if the automatic backup fails, with no sensitive content. No contacts, location, SMS or phone access — ever.</string>
+    <string name="privacy_s5_head">Backups</string>
+    <string name="privacy_s5_body">Backups are created only where you choose: your device storage or a file you export. A backup with a custom password is encrypted with that password and can be moved anywhere safely; the backup password is never stored.</string>
+    <string name="privacy_s6_head">What we never do</string>
+    <string name="privacy_s6_body">We never sell or share data. We never read your other apps, files or contacts. We never build a profile of you. The code of the app is public so anyone can verify these claims.</string>
+    <string name="privacy_footer">This page describes the behavior of the version installed on this device. Any change to it will be reflected here in future releases.</string>
+</resources>
