@@ -134,38 +134,6 @@ Keystore key ────────────────► key ──AES-G
 
 ---
 
-## Build from source
-
-Requirements: Android Studio (Ladybug or newer), JDK 21, Android SDK 35.
-
-```bash
-git clone https://github.com/Armin-ph/vulta.git
-cd vulta
-./gradlew :app:assembleDebug
-```
-
-Release builds require a `keystore.properties` file that is **not** part of this repository:
-
-```properties
-storeFile=../vulta-release.jks
-storePassword=…
-keyAlias=vulta
-keyPassword=…
-```
-
----
-
-## Roadmap
-
-| Version | Focus |
-|---|---|
-| 1.0 | Vault, crypto, authenticator, security center, backup, transfer between devices |
-| 1.1 | Incremental sync, secure attachments, importers, conflict UI |
-| 1.2 | Duress / decoy vault |
-| 2.0 | Passkey support (Credential Provider) |
-
----
-
 ## Privacy
 
 - No analytics, no crash reporting, no advertising, no device identifiers.
