@@ -354,7 +354,7 @@ fun SettingsScreen(
 
 /**
  * سیاست حریم خصوصی — متن واقعی رفتار اپ، نه ادعا.
- * در `values*/strings.xml` نگه داشته می‌شود تا با زبان UI عوض شود.
+ * در فایل‌های strings.xml نگه داشته می‌شود تا با زبان UI عوض شود.
  */
 @Composable
 private fun PrivacyPolicySheet(onDismiss: () -> Unit) {
