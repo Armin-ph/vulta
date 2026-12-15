@@ -145,8 +145,6 @@ fun SectionHeader(
     }
 }
 
-/** ردیف اطلاعات ساده (برچسب/مقدار) برای جزئیات و تنظیمات. */
-@Composable
 /** شدت یک پیام هشدار — رنگ جعبه را تعیین می‌کند. */
 enum class NoticeSeverity { INFO, WARNING, CRITICAL }
 
@@ -196,6 +194,8 @@ fun NoticeBox(
     }
 }
 
+/** ردیف اطلاعات ساده (برچسب/مقدار) برای جزئیات و تنظیمات. */
+@Composable
 fun InfoRow(
     icon: ImageVector,
     title: String,
