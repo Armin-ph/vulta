@@ -86,6 +86,11 @@ class MainActivity : AppCompatActivity() {
                             graph.appScope.launchQuietly {
                                 graph.settingsStore.setLockAfterAutofill(enabled)
                             }
+                        },
+                        onUpdateCheckEnabledChange = { enabled ->
+                            graph.appScope.launchQuietly {
+                                graph.settingsStore.setUpdateCheckEnabled(enabled)
+                            }
                         }
                     )
                 }

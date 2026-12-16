@@ -47,6 +47,8 @@ import com.vulta.app.ui.screens.item.ItemDetailScreen
 import com.vulta.app.ui.screens.item.ItemEditorScreen
 import com.vulta.app.ui.screens.security.SecurityCenterScreen
 import com.vulta.app.ui.screens.settings.SettingsScreen
+import com.vulta.app.ui.screens.settings.UpdateSheet
+import com.vulta.app.ui.screens.settings.UpdateViewModel
 import com.vulta.app.ui.screens.setup.SetupFlowScreen
 import com.vulta.app.ui.screens.splash.SplashScreen
 import com.vulta.app.ui.screens.tools.ToolsScreen
@@ -55,6 +57,7 @@ import com.vulta.app.ui.screens.tools.totp.AuthenticatorScreen
 import com.vulta.app.ui.screens.trash.TrashScreen
 import com.vulta.app.ui.screens.unlock.UnlockScreen
 import com.vulta.app.ui.screens.vault.VaultScreen
+import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 
 /** مقصدهای ریشه — تنها جایی که «کدام صفحه» تصمیم گرفته می‌شود. */
@@ -79,6 +82,7 @@ fun AppRoot(
     onLanguageChange: (AppLanguage) -> Unit,
     onAutofillEnabledChange: (Boolean) -> Unit,
     onLockAfterAutofillChange: (Boolean) -> Unit,
+    onUpdateCheckEnabledChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showSplash by remember { mutableStateOf(true) }
@@ -91,6 +95,16 @@ fun AppRoot(
     }
 
     val sessionState by graph.vaultSession.state.collectAsStateWithLifecycle()
+
+    // بررسی خودکار به‌روزرسانی — فقط اگر در تنظیمات فعال شده باشد و گاوصندوق باز باشد.
+    // همان ViewModel مشترک با SettingsScreen؛ autoCheckOnce در هر عمرِ ViewModel فقط یک بار می‌زند.
+    val updateVm: UpdateViewModel = viewModel()
+    val updateUi by updateVm.ui.collectAsStateWithLifecycle()
+    LaunchedEffect(settings.updateCheckEnabled, sessionState) {
+        if (settings.updateCheckEnabled && sessionState is SessionState.Unlocked) {
+            updateVm.autoCheckOnce()
+        }
+    }
 
     // فاز ۹: بعد از هر باز شدن موفق، اگر بکاپ خودکار سررسید شده باشد اجرا شود.
     val context = LocalContext.current
@@ -129,8 +143,17 @@ fun AppRoot(
                 onAutofillEnabledChange = onAutofillEnabledChange,
                 onLockAfterAutofillChange = onLockAfterAutofillChange,
                 onLockNow = { graph.lockController.lockNow() },
+                onUpdateCheckEnabledChange = onUpdateCheckEnabledChange,
                 modifier = modifier
             )
+        }
+    }
+
+    // شیت «نسخهٔ جدید» — از بررسی خودکار یا دستی؛ روی هر صفحه‌ای که باشیم.
+    // فقط در حالت باز (HOME) نشان داده می‌شود تا روی صفحهٔ قفل نیفتد.
+    if (destination == RootDestination.HOME) {
+        updateUi.release?.let { release ->
+            UpdateSheet(release = release, onDismiss = updateVm::dismissRelease)
         }
     }
 }
@@ -149,6 +172,7 @@ private fun MainShell(
     onLanguageChange: (AppLanguage) -> Unit,
     onAutofillEnabledChange: (Boolean) -> Unit,
     onLockAfterAutofillChange: (Boolean) -> Unit,
+    onUpdateCheckEnabledChange: (Boolean) -> Unit,
     onLockNow: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -318,6 +342,7 @@ private fun MainShell(
                         onLanguageChange = onLanguageChange,
                         onAutofillEnabledChange = onAutofillEnabledChange,
                         onLockAfterAutofillChange = onLockAfterAutofillChange,
+                        onUpdateCheckEnabledChange = onUpdateCheckEnabledChange,
                         onLockNow = onLockNow
                     )
                 }

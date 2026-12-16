@@ -573,4 +573,30 @@
     <string name="privacy_s6_head">What we never do</string>
     <string name="privacy_s6_body">We never sell or share data. We never read your other apps, files or contacts. We never build a profile of you. The code of the app is public so anyone can verify these claims.</string>
     <string name="privacy_footer">This page describes the behavior of the version installed on this device. Any change to it will be reflected here in future releases.</string>
+
+    <string name="settings_group_update">Update</string>
+    <string name="settings_update_auto">Automatic update check</string>
+    <string name="settings_update_auto_sub">Check for new versions in the background when the app opens</string>
+    <string name="settings_update_check">Check for updates now</string>
+    <string name="settings_update_check_sub">Read the latest published release from GitHub</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_uptodate">You already have the latest version</string>
+    <string name="update_failed">Update check failed. Try again later.</string>
+    <string name="update_sheet_title">Version %1$s is available</string>
+    <string name="update_notes_label">What\'s new</string>
+    <string name="update_notes_empty">No release notes were published for this version.</string>
+    <string name="update_get">Get the new version</string>
+    <string name="update_later">Later</string>
+    <string name="about_website">Website</string>
+    <string name="about_github">Project on GitHub</string>
+    <string name="about_telegram">Telegram channel</string>
+    <string name="about_bug_report">Report a bug</string>
+    <string name="support_group">Support the project</string>
+    <string name="support_body">If Vulta is useful to you, you can support its development.</string>
+    <string name="support_rial">Support (Rial)</string>
+    <string name="support_crypto">Support with crypto</string>
+    <string name="support_wallet_title">Crypto wallet</string>
+    <string name="support_wallet_gram">Gram (tonchain)</string>
+    <string name="support_wallet_copy">Copy address</string>
+    <string name="support_wallet_copied">Wallet address copied</string>
 </resources>

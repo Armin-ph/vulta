@@ -1,6 +1,9 @@
 package com.vulta.app.ui.screens.settings
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,15 +15,22 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Security
+import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.Update
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -32,12 +42,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.vulta.app.BuildConfig
 import com.vulta.app.R
 import com.vulta.app.data.prefs.AppLanguage
@@ -47,6 +63,7 @@ import com.vulta.app.service.autofill.AutofillStatus
 import com.vulta.app.ui.components.InfoRow
 import com.vulta.app.ui.components.PillChip
 import com.vulta.app.ui.components.PrimaryButton
+import com.vulta.app.ui.components.SecondaryButton
 import com.vulta.app.ui.components.SectionHeader
 import com.vulta.app.ui.components.ToastKind
 import com.vulta.app.ui.components.VultaCard
@@ -70,14 +87,32 @@ fun SettingsScreen(
     onLanguageChange: (AppLanguage) -> Unit,
     onAutofillEnabledChange: (Boolean) -> Unit,
     onLockAfterAutofillChange: (Boolean) -> Unit,
+    onUpdateCheckEnabledChange: (Boolean) -> Unit,
     onLockNow: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = VultaTheme.colors
     var toast by remember { mutableStateOf<Pair<String, ToastKind>?>(null) }
     var showPrivacy by remember { mutableStateOf(false) }
+    var showCryptoWallet by remember { mutableStateOf(false) }
     val soonText = stringResource(R.string.common_soon)
+    val checkingText = stringResource(R.string.update_checking)
     val context = LocalContext.current
+
+    // — وضعیت بررسی به‌روزرسانی (همان نمونه‌ای که AppRoot برای بررسی خودکار می‌سازد) —
+    val updateVm: UpdateViewModel = viewModel()
+    val updateUi by updateVm.ui.collectAsStateWithLifecycle()
+    val outcomeToast = when (updateUi.outcome) {
+        UpdateOutcome.UP_TO_DATE -> stringResource(R.string.update_uptodate) to ToastKind.SUCCESS
+        UpdateOutcome.FAILED -> stringResource(R.string.update_failed) to ToastKind.ERROR
+        null -> null
+    }
+    LaunchedEffect(updateUi.outcome) {
+        if (outcomeToast != null) {
+            toast = outcomeToast
+            updateVm.consumeOutcome()
+        }
+    }
 
     /*
      * وضعیت سرویس Autofill فقط با پرسیدن از سیستم معلوم می‌شود، پس هنگام هر
@@ -305,6 +340,33 @@ fun SettingsScreen(
 
         Spacer(Modifier.height(VultaSpacing.l))
 
+        // ── به‌روزرسانی ──
+        SectionHeader(title = stringResource(R.string.settings_group_update))
+        Spacer(Modifier.height(VultaSpacing.s))
+
+        VultaCard {
+            Column(modifier = Modifier.padding(VultaSpacing.m)) {
+                SwitchRow(
+                    icon = Icons.Rounded.Update,
+                    title = stringResource(R.string.settings_update_auto),
+                    subtitle = stringResource(R.string.settings_update_auto_sub),
+                    checked = settings.updateCheckEnabled,
+                    onCheckedChange = onUpdateCheckEnabledChange
+                )
+                InfoRow(
+                    icon = Icons.Rounded.Refresh,
+                    title = stringResource(R.string.settings_update_check),
+                    subtitle = stringResource(R.string.settings_update_check_sub),
+                    onClick = {
+                        updateVm.checkManually()
+                        toast = checkingText to ToastKind.INFO
+                    }
+                )
+            }
+        }
+
+        Spacer(Modifier.height(VultaSpacing.l))
+
         // ── درباره ──
         SectionHeader(title = stringResource(R.string.settings_group_about))
         Spacer(Modifier.height(VultaSpacing.s))
@@ -326,6 +388,59 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.settings_privacy_sub),
                     onClick = { showPrivacy = true }
                 )
+                InfoRow(
+                    icon = Icons.Rounded.Language,
+                    title = stringResource(R.string.about_website),
+                    titleTag = stringResource(R.string.common_soon_tag),
+                    onClick = { toast = soonText to ToastKind.INFO }
+                )
+                InfoRow(
+                    icon = Icons.Rounded.Code,
+                    title = stringResource(R.string.about_github),
+                    titleTag = stringResource(R.string.common_soon_tag),
+                    onClick = { toast = soonText to ToastKind.INFO }
+                )
+                InfoRow(
+                    icon = Icons.Rounded.Send,
+                    title = stringResource(R.string.about_telegram),
+                    titleTag = stringResource(R.string.common_soon_tag),
+                    onClick = { toast = soonText to ToastKind.INFO }
+                )
+                InfoRow(
+                    icon = Icons.Rounded.BugReport,
+                    title = stringResource(R.string.about_bug_report),
+                    titleTag = stringResource(R.string.common_soon_tag),
+                    onClick = { toast = soonText to ToastKind.INFO }
+                )
+            }
+        }
+
+        Spacer(Modifier.height(VultaSpacing.l))
+
+        // ── حمایت ──
+        SectionHeader(title = stringResource(R.string.support_group))
+        Spacer(Modifier.height(VultaSpacing.s))
+
+        VultaCard {
+            Column(modifier = Modifier.padding(VultaSpacing.m)) {
+                Text(
+                    text = stringResource(R.string.support_body),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textSecondary
+                )
+                Spacer(Modifier.height(VultaSpacing.m))
+                Row(horizontalArrangement = Arrangement.spacedBy(VultaSpacing.s)) {
+                    SecondaryButton(
+                        text = stringResource(R.string.support_rial),
+                        onClick = { openExternal(context, DONITO_URL) },
+                        modifier = Modifier.weight(1f)
+                    )
+                    SecondaryButton(
+                        text = stringResource(R.string.support_crypto),
+                        onClick = { showCryptoWallet = true },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
         }
 
@@ -349,6 +464,74 @@ fun SettingsScreen(
 
     if (showPrivacy) {
         PrivacyPolicySheet(onDismiss = { showPrivacy = false })
+    }
+
+    if (showCryptoWallet) {
+        val copiedText = stringResource(R.string.support_wallet_copied)
+        CryptoWalletSheet(
+            onDismiss = { showCryptoWallet = false },
+            onCopied = {
+                showCryptoWallet = false
+                toast = copiedText to ToastKind.SUCCESS
+            }
+        )
+    }
+}
+
+/** بازکردن لینک بیرونی — اگر مرورگری نبود بی‌صدا رد می‌شود. */
+private fun openExternal(context: android.content.Context, url: String) {
+    runCatching {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    }
+}
+
+/** لینک حمایت ریالی (Donito). */
+private const val DONITO_URL = "https://donito.me/armidev"
+
+/** آدرس کیف کریپتو برای حمایت — شبکهٔ Gram (tonchain). */
+private const val SUPPORT_WALLET_GRAM =
+    "UQD2MR9CGSTUcq4jv6RIpUtKg1x20pzuFEg-gO1f5-XGPf3i"
+
+/**
+ * شیت کیف کریپتو — آدرس عمومی با فونت monospace و دکمهٔ کپی.
+ * کپی با LocalClipboardManager انجام می‌شود (ClipboardGuard برای رازها است؛
+ * این آدرس عمومی است و نیازی به پاک‌سازی ۳۰ ثانیه‌ای ندارد).
+ */
+@Composable
+private fun CryptoWalletSheet(
+    onDismiss: () -> Unit,
+    onCopied: () -> Unit
+) {
+    val clipboard = LocalClipboardManager.current
+
+    VultaSheet(title = stringResource(R.string.support_wallet_title), onDismiss = onDismiss) {
+        Text(
+            text = stringResource(R.string.support_wallet_gram),
+            style = MaterialTheme.typography.labelMedium,
+            color = VultaTheme.colors.textTertiary
+        )
+        Spacer(Modifier.height(VultaSpacing.xs))
+        Text(
+            text = SUPPORT_WALLET_GRAM,
+            style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+            color = VultaTheme.colors.textPrimary,
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(VultaRadius.s))
+                .background(VultaTheme.colors.surfaceSunken)
+                .border(1.dp, VultaTheme.colors.border, RoundedCornerShape(VultaRadius.s))
+                .padding(VultaSpacing.m)
+        )
+        Spacer(Modifier.height(VultaSpacing.m))
+        PrimaryButton(
+            text = stringResource(R.string.support_wallet_copy),
+            icon = Icons.Rounded.ContentCopy,
+            onClick = {
+                clipboard.setText(AnnotatedString(SUPPORT_WALLET_GRAM))
+                onCopied()
+            },
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
 

@@ -42,7 +42,14 @@ data class AppSettings(
      */
     val autoBackupEnabled: Boolean = true,
     /** چند نسخه‌ی خودکار نگه داشته شود (۳ تا ۱۰). */
-    val backupRetention: Int = SettingsStore.DEFAULT_BACKUP_RETENTION
+    val backupRetention: Int = SettingsStore.DEFAULT_BACKUP_RETENTION,
+    /**
+     * بررسی خودکار به‌روزرسانی هنگام باز شدن برنامه.
+     *
+     * پیش‌فرض **خاموش** است (وعده‌ی README: آپدیت‌چک اختیاری است و روشن نیست).
+     * یک GET به api.github.com — فقط اگر این کلید روشن باشد.
+     */
+    val updateCheckEnabled: Boolean = false
 )
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(
@@ -68,7 +75,8 @@ class SettingsStore(private val context: Context) {
             lockAfterAutofill = prefs[KEY_LOCK_AFTER_AUTOFILL] ?: true,
             autoBackupEnabled = prefs[KEY_AUTO_BACKUP] ?: true,
             backupRetention = (prefs[KEY_BACKUP_RETENTION] ?: DEFAULT_BACKUP_RETENTION)
-                .coerceIn(MIN_BACKUP_RETENTION, MAX_BACKUP_RETENTION)
+                .coerceIn(MIN_BACKUP_RETENTION, MAX_BACKUP_RETENTION),
+            updateCheckEnabled = prefs[KEY_UPDATE_CHECK] ?: false
         )
     }
 
@@ -108,6 +116,10 @@ class SettingsStore(private val context: Context) {
         }
     }
 
+    suspend fun setUpdateCheckEnabled(enabled: Boolean) {
+        context.settingsDataStore.edit { it[KEY_UPDATE_CHECK] = enabled }
+    }
+
     private fun String?.toThemeMode(): ThemeMode =
         ThemeMode.entries.firstOrNull { it.name == this } ?: ThemeMode.SYSTEM
 
@@ -131,5 +143,6 @@ class SettingsStore(private val context: Context) {
         private val KEY_LOCK_AFTER_AUTOFILL = booleanPreferencesKey("lock_after_autofill")
         private val KEY_AUTO_BACKUP = booleanPreferencesKey("auto_backup_enabled")
         private val KEY_BACKUP_RETENTION = intPreferencesKey("backup_retention")
+        private val KEY_UPDATE_CHECK = booleanPreferencesKey("update_check_enabled")
     }
 }

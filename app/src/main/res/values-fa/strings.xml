@@ -573,4 +573,30 @@
     <string name="privacy_s6_head">کارهایی که هرگز نمی‌کنیم</string>
     <string name="privacy_s6_body">داده نمی‌فروشیم و با کسی به اشتراک نمی‌گذاریم. اپ‌های دیگر، فایل‌ها یا مخاطبین شما را نمی‌خوانیم. هیچ پروفایلی از شما نمی‌سازیم. سورس‌کد اپ عمومی است تا هر کسی بتواند این ادعاها را بررسی کند.</string>
     <string name="privacy_footer">این متن رفتار نسخه‌ی نصب‌شده روی همین دستگاه را توصیف می‌کند؛ هر تغییری در رفتار، در نسخه‌های بعدی همین‌جا به‌روزرسانی می‌شود.</string>
+
+    <string name="settings_group_update">به‌روزرسانی</string>
+    <string name="settings_update_auto">بررسی خودکار به‌روزرسانی</string>
+    <string name="settings_update_auto_sub">هنگام باز شدن برنامه در پس‌زمینه بررسی کن</string>
+    <string name="settings_update_check">بررسی دستی به‌روزرسانی</string>
+    <string name="settings_update_check_sub">آخرین نسخهٔ منتشرشده را از گیت‌هاب بخوان</string>
+    <string name="update_checking">در حال بررسی به‌روزرسانی…</string>
+    <string name="update_uptodate">شما آخرین نسخه را دارید</string>
+    <string name="update_failed">بررسی به‌روزرسانی ناموفق بود؛ بعداً دوباره امتحان کن</string>
+    <string name="update_sheet_title">نسخهٔ %1$s در دسترس است</string>
+    <string name="update_notes_label">لیست تغییرات</string>
+    <string name="update_notes_empty">برای این نسخه توضیحی منتشر نشده است</string>
+    <string name="update_get">دریافت نسخهٔ جدید</string>
+    <string name="update_later">بعداً</string>
+    <string name="about_website">وبسایت</string>
+    <string name="about_github">گیت‌هاب پروژه</string>
+    <string name="about_telegram">کانال تلگرام</string>
+    <string name="about_bug_report">گزارش مشکل یا باگ</string>
+    <string name="support_group">حمایت از پروژه</string>
+    <string name="support_body">اگر Vulta برایت مفید است، می‌توانی از توسعه‌اش حمایت کنی</string>
+    <string name="support_rial">حمایت ریالی</string>
+    <string name="support_crypto">حمایت با کریپتو</string>
+    <string name="support_wallet_title">کیف رمزنگاری</string>
+    <string name="support_wallet_gram">Gram (tonchain)</string>
+    <string name="support_wallet_copy">کپی آدرس</string>
+    <string name="support_wallet_copied">آدرس کیف کپی شد</string>
 </resources>
