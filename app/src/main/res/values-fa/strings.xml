@@ -599,4 +599,20 @@
     <string name="support_wallet_gram">Gram (tonchain)</string>
     <string name="support_wallet_copy">کپی آدرس</string>
     <string name="support_wallet_copied">آدرس کیف کپی شد</string>
+
+    <string name="setup_restore_title">بازگردانی از فایل بکاپ</string>
+    <string name="setup_restore_subtitle">بکاپی را که قبلاً گرفته‌اید بازگردانی کنید؛ گاوصندوق قبلی شما همان‌طور که بود برمی‌گردد.</string>
+    <string name="setup_restore_cta">بازگردانی از فایل بکاپ</string>
+    <string name="setup_restore_intro_note">اگر قبلاً بکاپ گرفته‌اید، به‌جای ساخت گاوصندوق جدید می‌توانید همین‌جا آن را بازگردانی کنید. داده‌های شما هرگز از این دستگاه خارج نمی‌شود.</string>
+    <string name="setup_restore_pick">انتخاب فایل بکاپ</string>
+    <string name="setup_restore_blocked">این بکاپ با «کلید دستگاه» ساخته شده و فقط روی همان نصب قابل بازیابی است که دیگر وجود ندارد. برای بازگردانی در اینجا، بکاپ ساخته‌شده با «رمز دلخواه» را انتخاب کنید.</string>
+    <string name="backup_mode_device_warning">این بکاپ فقط به کلیدهای همین نصب گره خورده است؛ اگر اپ را حذف کنید یا داده‌هایش پاک شود، دیگر قابل بازیابی نخواهد بود. برای آرشیو بلندمدت یا انتقال به گوشی دیگر، «رمز دلخواه» را انتخاب کنید.</string>
+
+    <string name="err_recovery_invalid">کلید بازیابی نامعتبر است.</string>
+    <string name="settings_biometric_title">ورود با اثر انگشت</string>
+    <string name="settings_biometric_on_sub">با اثر انگشت باز می‌شود</string>
+    <string name="settings_biometric_off_sub">برای ورود سریع، بازگشایی با اثر انگشت را فعال کنید</string>
+    <string name="settings_biometric_unavailable">روی این دستگاه در دسترس نیست</string>
+    <string name="settings_biometric_enabled">ورود با اثر انگشت فعال شد</string>
+    <string name="settings_biometric_disabled">ورود با اثر انگشت غیرفعال شد</string>
 </resources>

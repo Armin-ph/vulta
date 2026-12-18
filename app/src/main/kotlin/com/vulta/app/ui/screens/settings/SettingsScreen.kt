@@ -21,11 +21,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Key
+import androidx.compose.material.icons.rounded.AccountBalanceWallet
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Payments
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Send
@@ -39,6 +42,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -55,12 +59,15 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.fragment.app.FragmentActivity
+import kotlinx.coroutines.launch
 import com.vulta.app.BuildConfig
 import com.vulta.app.R
 import com.vulta.app.data.prefs.AppLanguage
 import com.vulta.app.data.prefs.AppSettings
 import com.vulta.app.data.prefs.ThemeMode
 import com.vulta.app.service.autofill.AutofillStatus
+import com.vulta.app.ui.security.BiometricUnlock
 import com.vulta.app.ui.components.InfoRow
 import com.vulta.app.ui.components.PillChip
 import com.vulta.app.ui.components.PrimaryButton
@@ -99,6 +106,18 @@ fun SettingsScreen(
     val soonText = stringResource(R.string.common_soon)
     val checkingText = stringResource(R.string.update_checking)
     val context = LocalContext.current
+
+    // — وضعیت مدیریت اثر انگشت (ثبت مجدد پس از Restore) —
+    val biometricVm: BiometricSettingsViewModel = viewModel()
+    val biometricUi by biometricVm.ui.collectAsStateWithLifecycle()
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(Unit) { biometricVm.refresh() }
+    LaunchedEffect(biometricUi.toast) {
+        biometricUi.toast?.let { message ->
+            toast = context.getString(message.resId) to if (message.error) ToastKind.ERROR else ToastKind.SUCCESS
+            biometricVm.consumeToast()
+        }
+    }
 
     // — وضعیت بررسی به‌روزرسانی (همان نمونه‌ای که AppRoot برای بررسی خودکار می‌سازد) —
     val updateVm: UpdateViewModel = viewModel()
@@ -292,6 +311,43 @@ fun SettingsScreen(
                         enabled = false
                     )
                 }
+
+                // ── ورود با اثر انگشت — ثبت مجدد پس از Restore (deviceWrap در بکاپ نیست) ──
+                BiometricSettingsRow(
+                    wrapExists = biometricUi.wrapExists,
+                    hardwareAvailable = biometricUi.hardwareAvailable,
+                    busy = biometricUi.busy,
+                    onEnable = {
+                        if (biometricUi.wrapExists) return@BiometricSettingsRow
+                        val activity = context as? FragmentActivity
+                        if (activity == null || !biometricUi.hardwareAvailable) {
+                            toast = context.getString(R.string.err_biometric_unavailable) to ToastKind.ERROR
+                            return@BiometricSettingsRow
+                        }
+                        scope.launch {
+                            val cipher = biometricVm.enrollmentCipher()
+                            if (cipher == null) {
+                                toast = context.getString(R.string.err_biometric_unavailable) to ToastKind.ERROR
+                                return@launch
+                            }
+                            // همان جریان امنِ Setup: BiometricPrompt + پیچیدن DEK با کلید Keystore
+                            BiometricUnlock.prompt(
+                                activity = activity,
+                                title = context.getString(R.string.biometric_prompt_title),
+                                subtitle = context.getString(R.string.setup_biometric_prompt_subtitle),
+                                negativeButton = context.getString(R.string.common_cancel),
+                                cipher = cipher,
+                                onSuccess = { authenticated -> biometricVm.enable(authenticated) },
+                                onError = { code, _ ->
+                                    if (!BiometricUnlock.isUserCancel(code)) {
+                                        toast = context.getString(R.string.err_biometric_failed) to ToastKind.ERROR
+                                    }
+                                }
+                            )
+                        }
+                    },
+                    onDisable = biometricVm::disable
+                )
             }
         }
 
@@ -433,11 +489,13 @@ fun SettingsScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(VultaSpacing.s)) {
                     SecondaryButton(
                         text = stringResource(R.string.support_rial),
+                        icon = Icons.Rounded.Payments,
                         onClick = { openExternal(context, DONITO_URL) },
                         modifier = Modifier.weight(1f)
                     )
                     SecondaryButton(
                         text = stringResource(R.string.support_crypto),
+                        icon = Icons.Rounded.AccountBalanceWallet,
                         onClick = { showCryptoWallet = true },
                         modifier = Modifier.weight(1f)
                     )
@@ -598,7 +656,63 @@ private fun autoLockLabel(minutes: Int): String = when {
     else -> stringResource(R.string.settings_auto_lock_minutes, minutes)
 }
 
-/** ردیف سوییچ — تکرار الگوی امنیت، بدون کپی‌کردن `Switch` در هر بخش. */
+/**
+ * ردیف مدیریت اثر انگشت: فعال = سوئیچ روشن؛ خاموش = تغییر به فعال‌سازی
+ * (ثبت مجدد) یا اگر سخت‌افزار نیست، سوئیچ غیرفعال با توضیح.
+ * حالت «فعال» هرگز مسیر ثبت مجدد را باز نمی‌کند مگر اینکه deviceWrap پاک شود.
+ */
+@Composable
+private fun BiometricSettingsRow(
+    wrapExists: Boolean,
+    hardwareAvailable: Boolean,
+    busy: Boolean,
+    onEnable: () -> Unit,
+    onDisable: () -> Unit
+) {
+    val colors = VultaTheme.colors
+    val subtitle = when {
+        wrapExists -> stringResource(R.string.settings_biometric_on_sub)
+        hardwareAvailable -> stringResource(R.string.settings_biometric_off_sub)
+        else -> stringResource(R.string.settings_biometric_unavailable)
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = VultaSpacing.s, vertical = VultaSpacing.xs),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        androidx.compose.material3.Icon(
+            imageVector = Icons.Rounded.Fingerprint,
+            contentDescription = null,
+            tint = if (wrapExists) colors.mint else colors.textSecondary,
+            modifier = Modifier.padding(end = VultaSpacing.m)
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.settings_biometric_title),
+                style = MaterialTheme.typography.bodyLarge,
+                color = colors.textPrimary
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.textSecondary
+            )
+        }
+        Switch(
+            checked = wrapExists,
+            onCheckedChange = { turnOn ->
+                if (!busy) {
+                    if (turnOn) onEnable() else onDisable()
+                }
+            },
+            // وقتی خاموش است و سخت‌افزار نیست، سوئیچ غیرقابل لمس است
+            enabled = !busy && (wrapExists || hardwareAvailable)
+        )
+    }
+}
+
 @Composable
 private fun SwitchRow(
     icon: androidx.compose.ui.graphics.vector.ImageVector,

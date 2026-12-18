@@ -599,4 +599,20 @@
     <string name="support_wallet_gram">Gram (tonchain)</string>
     <string name="support_wallet_copy">Copy address</string>
     <string name="support_wallet_copied">Wallet address copied</string>
+
+    <string name="setup_restore_title">Restore from a backup</string>
+    <string name="setup_restore_subtitle">Restore a backup you made earlier. Your previous vault comes back exactly as it was.</string>
+    <string name="setup_restore_cta">Restore from a backup</string>
+    <string name="setup_restore_intro_note">If you already have a backup, you can restore it here instead of creating a new vault. Your data never leaves this device.</string>
+    <string name="setup_restore_pick">Choose backup file</string>
+    <string name="setup_restore_blocked">This backup was made using Device key. It can only be restored on the same installation, which no longer exists. Choose a backup made with Custom password to restore it here.</string>
+    <string name="backup_mode_device_warning">This backup is tied to this installation and its keys. If you uninstall the app or its data is cleared, this backup can no longer be restored. For long-term archiving or moving to another device, choose Custom password.</string>
+
+    <string name="err_recovery_invalid">Invalid recovery key.</string>
+    <string name="settings_biometric_title">Fingerprint unlock</string>
+    <string name="settings_biometric_on_sub">Unlock with your fingerprint</string>
+    <string name="settings_biometric_off_sub">Enable fingerprint unlock for this vault</string>
+    <string name="settings_biometric_unavailable">Not available on this device</string>
+    <string name="settings_biometric_enabled">Fingerprint unlock enabled</string>
+    <string name="settings_biometric_disabled">Fingerprint unlock disabled</string>
 </resources>

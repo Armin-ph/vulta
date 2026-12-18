@@ -64,6 +64,8 @@ import com.vulta.app.data.backup.RestorePolicy
 import com.vulta.app.data.backup.RestoreReport
 import com.vulta.app.ui.components.ConfirmDialog
 import com.vulta.app.ui.components.InfoRow
+import com.vulta.app.ui.components.NoticeBox
+import com.vulta.app.ui.components.NoticeSeverity
 import com.vulta.app.ui.components.PillChip
 import com.vulta.app.ui.components.PrimaryButton
 import com.vulta.app.ui.components.SecondaryButton
@@ -590,6 +592,10 @@ private fun CreateBackupSheet(
 ) {
     val colors = VultaTheme.colors
 
+    // نمایش/مخفی‌سازی مستقل برای هر کادر — با تغییر یکی، دیگری دست نمی‌خورد.
+    var passwordRevealed by remember { mutableStateOf(false) }
+    var confirmRevealed by remember { mutableStateOf(false) }
+
     VultaSheet(title = stringResource(R.string.backup_create_title), onDismiss = onDismiss) {
         ModeOption(
             icon = Icons.Rounded.Lock,
@@ -613,6 +619,8 @@ private fun CreateBackupSheet(
                 onValueChange = onPasswordChange,
                 label = stringResource(R.string.backup_password_label),
                 isPassword = true,
+                revealed = passwordRevealed,
+                onToggleReveal = { passwordRevealed = !passwordRevealed },
                 keyboardType = KeyboardType.Password
             )
             Spacer(Modifier.height(VultaSpacing.s))
@@ -621,6 +629,8 @@ private fun CreateBackupSheet(
                 onValueChange = onConfirmChange,
                 label = stringResource(R.string.backup_password_confirm),
                 isPassword = true,
+                revealed = confirmRevealed,
+                onToggleReveal = { confirmRevealed = !confirmRevealed },
                 keyboardType = KeyboardType.Password,
                 isError = confirm.isNotEmpty() && confirm != password,
                 supportingText = if (confirm.isNotEmpty() && confirm != password) {
@@ -628,6 +638,12 @@ private fun CreateBackupSheet(
                 } else {
                     stringResource(R.string.backup_password_hint)
                 }
+            )
+        } else {
+            Spacer(Modifier.height(VultaSpacing.s))
+            NoticeBox(
+                text = stringResource(R.string.backup_mode_device_warning),
+                severity = NoticeSeverity.WARNING
             )
         }
 
@@ -658,6 +674,7 @@ private fun ModeOption(
     title: String,
     body: String,
     selected: Boolean,
+    enabled: Boolean = true,
     onClick: () -> Unit
 ) {
     val colors = VultaTheme.colors
@@ -666,15 +683,21 @@ private fun ModeOption(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(VultaRadius.m))
-            .background(if (selected) colors.primary.copy(alpha = 0.12f) else colors.surfaceHigh)
-            .clickable(onClick = onClick)
+            .background(
+                when {
+                    !enabled -> colors.surfaceSunken
+                    selected -> colors.primary.copy(alpha = 0.12f)
+                    else -> colors.surfaceHigh
+                }
+            )
+            .clickable(enabled = enabled, onClick = onClick)
             .padding(VultaSpacing.m),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = if (selected) colors.primary else colors.textSecondary,
+            tint = if (enabled && selected) colors.primary else colors.textTertiary,
             modifier = Modifier.size(20.dp)
         )
         Spacer(Modifier.width(VultaSpacing.m))
@@ -682,12 +705,12 @@ private fun ModeOption(
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge,
-                color = colors.textPrimary
+                color = if (enabled) colors.textPrimary else colors.textTertiary
             )
             Text(
                 text = body,
                 style = MaterialTheme.typography.bodySmall,
-                color = colors.textSecondary
+                color = if (enabled) colors.textSecondary else colors.textTertiary
             )
         }
         if (selected) {
@@ -772,7 +795,8 @@ private fun RestoreSheet(
             } else {
                 stringResource(R.string.backup_preview_other_vault)
             },
-            selected = policy == RestorePolicy.MERGE,
+            enabled = preview.sameVault,
+            selected = policy == RestorePolicy.MERGE && preview.sameVault,
             onClick = { if (preview.sameVault) policy = RestorePolicy.MERGE }
         )
 

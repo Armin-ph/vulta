@@ -40,7 +40,7 @@ data class AppSettings(
      * فقط بعد از یک بار باز شدن گاوصندوق در همان روز اجرا می‌شود، چون کلید
      * بکاپ از DEK می‌آید و DEK فقط در نشست باز وجود دارد.
      */
-    val autoBackupEnabled: Boolean = true,
+    val autoBackupEnabled: Boolean = false,
     /** چند نسخه‌ی خودکار نگه داشته شود (۳ تا ۱۰). */
     val backupRetention: Int = SettingsStore.DEFAULT_BACKUP_RETENTION,
     /**
@@ -73,7 +73,7 @@ class SettingsStore(private val context: Context) {
             lockOnScreenOff = prefs[KEY_LOCK_ON_SCREEN_OFF] ?: true,
             autofillEnabled = prefs[KEY_AUTOFILL_ENABLED] ?: true,
             lockAfterAutofill = prefs[KEY_LOCK_AFTER_AUTOFILL] ?: true,
-            autoBackupEnabled = prefs[KEY_AUTO_BACKUP] ?: true,
+            autoBackupEnabled = prefs[KEY_AUTO_BACKUP] ?: false,
             backupRetention = (prefs[KEY_BACKUP_RETENTION] ?: DEFAULT_BACKUP_RETENTION)
                 .coerceIn(MIN_BACKUP_RETENTION, MAX_BACKUP_RETENTION),
             updateCheckEnabled = prefs[KEY_UPDATE_CHECK] ?: false

@@ -4,9 +4,14 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.vulta.app.VultaApplication
+import com.vulta.app.R
+import com.vulta.app.core.backup.BackupMode
+import com.vulta.app.core.backup.BackupPreview
 import com.vulta.app.core.crypto.KdfProfile
 import com.vulta.app.core.session.CreateResult
 import com.vulta.app.core.session.DeviceWrapResult
+import com.vulta.app.core.VaultError
+import com.vulta.app.data.backup.RestorePolicy
 import com.vulta.app.domain.security.PasswordPolicy
 import com.vulta.app.ui.util.messageRes
 import kotlinx.coroutines.Dispatchers
@@ -18,14 +23,18 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.crypto.Cipher
 
-enum class SetupStep { INTRO, PASSWORD, RECOVERY_KEY, BIOMETRIC }
+enum class SetupStep { INTRO, PASSWORD, RECOVERY_KEY, BIOMETRIC, RESTORE }
 
 data class SetupUiState(
     val step: SetupStep = SetupStep.INTRO,
     val busy: Boolean = false,
     val recoveryKey: String = "",
     val errorRes: Int? = null,
-    val finished: Boolean = false
+    val finished: Boolean = false,
+    /** فایل انتخاب‌شده برای بازگردانی — عمداً فقط در حافظه. */
+    val restoreBytes: ByteArray? = null,
+    val restorePreview: BackupPreview? = null,
+    val restoreNeedsPassword: Boolean = false
 )
 
 /**
@@ -44,12 +53,92 @@ class SetupViewModel(app: Application) : AndroidViewModel(app) {
 
     fun start() = _state.update { it.copy(step = SetupStep.PASSWORD, errorRes = null) }
 
+    /** ورود به مرحله‌ی «بازگردانی از فایل» از صفحه‌ی معرفی. */
+    fun startRestore() = _state.update { it.copy(step = SetupStep.RESTORE, errorRes = null) }
+
+    fun clearRestore() = _state.update {
+        it.copy(
+            errorRes = null,
+            restoreBytes = null,
+            restorePreview = null,
+            restoreNeedsPassword = false
+        )
+    }
+
+    /** نمایش خطای ثابت (مثلاً وقتی فایل باز نشد). */
+    fun showError(resId: Int) = _state.update { it.copy(errorRes = resId) }
+
+    /**
+     * خواندن فایل انتخابی و نمایش پیش‌نمایش آن (بدون رمز، بدون نوشتن).
+     *
+     * بایت‌ها در ViewModel می‌مانند (نه SavedState) تا در Bundle ننشینند.
+     */
+    fun loadRestoreFile(bytes: ByteArray) {
+        if (_state.value.busy) return
+        _state.update { it.copy(busy = true, errorRes = null) }
+        viewModelScope.launch {
+            runCatching { graph.backupManager.preview(bytes) }
+                .onSuccess { preview ->
+                    _state.update {
+                        it.copy(
+                            busy = false,
+                            step = SetupStep.RESTORE,
+                            restoreBytes = bytes,
+                            restorePreview = preview,
+                            restoreNeedsPassword = preview.mode == BackupMode.PASSWORD,
+                            errorRes = null
+                        )
+                    }
+                }
+                .onFailure { error ->
+                    _state.update { it.copy(busy = false, errorRes = errorMessageOf(error)) }
+                }
+        }
+    }
+
+    /**
+     * اجرای بازگردانی کامل (فقط REPLACE) روی نصب تازه.
+     *
+     * اگر keys در فایل هست (حالت PASSWORD)، کلیدهای قبلی نوشته می‌شود و نشست
+     * قفل می‌شود؛ AppRoot خودبه‌خود به صفحه‌ی Unlock می‌رود تا با رمز اصلی
+     * قبلی وارد شوید. `finished = true` همان مسیر پایان Setup است.
+     */
+    fun restoreVault(password: CharArray?) {
+        val bytes = _state.value.restoreBytes ?: return
+        if (_state.value.busy) return
+        _state.update { it.copy(busy = true, errorRes = null) }
+        viewModelScope.launch {
+            runCatching { graph.backupManager.restore(bytes, RestorePolicy.REPLACE, password) }
+                .onSuccess {
+                    _state.update {
+                        it.copy(
+                            busy = false,
+                            finished = true,
+                            restoreBytes = null,
+                            restorePreview = null,
+                            restoreNeedsPassword = false
+                        )
+                    }
+                }
+                .onFailure { error ->
+                    _state.update { it.copy(busy = false, errorRes = errorMessageOf(error)) }
+                }
+        }
+    }
+
     fun back() = _state.update {
         when (it.step) {
             SetupStep.INTRO -> it
             SetupStep.PASSWORD -> it.copy(step = SetupStep.INTRO, errorRes = null)
             SetupStep.RECOVERY_KEY -> it
             SetupStep.BIOMETRIC -> it.copy(step = SetupStep.RECOVERY_KEY, errorRes = null)
+            SetupStep.RESTORE -> it.copy(
+                step = SetupStep.INTRO,
+                errorRes = null,
+                restoreBytes = null,
+                restorePreview = null,
+                restoreNeedsPassword = false
+            )
         }
     }
 
@@ -117,4 +206,8 @@ class SetupViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
     }
+
+    /** نگاشت خطا به رشتهٔ ثابت — پیام استثنا هرگز نمایش داده نمی‌شود. */
+    private fun errorMessageOf(error: Throwable): Int =
+        (error as? VaultError)?.messageRes ?: R.string.err_backup_corrupt
 }

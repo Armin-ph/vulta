@@ -211,12 +211,23 @@ class KeyManager(
             try {
                 secrets.track(rawKey)
 
-                val rkKey = secrets.track(
-                    RecoveryKey.deriveWrapKey(rawKey, blobs.recoveryWrap.saltBytes())
-                )
-                val dek = secrets.track(
-                    VaultCrypto.unwrapKey(rkKey, blobs.recoveryWrap.toBox(), Aad.RECOVERY)
-                )
+                // ── گام ۱: باز کردن DEK با کلید بازیابی ──
+                // فقط شکستِ همین گام «کلید بازیابی نامعتبر» است؛ مراحل بعد جدا
+                // مدیریت می‌شوند تا پیام گمراه‌کننده‌ی «رمز اصلی نادرست» ساخته نشود.
+                val dek = try {
+                    val rkKey = RecoveryKey.deriveWrapKey(rawKey, blobs.recoveryWrap.saltBytes())
+                    try {
+                        secrets.track(
+                            VaultCrypto.unwrapKey(rkKey, blobs.recoveryWrap.toBox(), Aad.RECOVERY)
+                        )
+                    } finally {
+                        SecretBytes.wipe(rkKey)
+                    }
+                } catch (e: VaultError.Crypto) {
+                    val retry = guard.recordFailure()
+                    Logx.w("unlock_failed", "recovery_key")
+                    return@withContext UnlockResult.WrongRecoveryKey(retry)
+                }
 
                 val params = KdfParams.forProfile(
                     KdfProfile.fromName(blobs.kdf.profile),
@@ -250,8 +261,8 @@ class KeyManager(
                 Logx.i("unlock_ok", "recovery")
                 UnlockResult.Success(blobs.vaultId)
             } catch (e: VaultError.Crypto) {
-                val retry = guard.recordFailure()
-                UnlockResult.WrongPassword(retry)
+                // بعد از باز شدن کلید رخ داده (مرحله‌ی بازچیدن)؛ تلاشی مصرف نمی‌کند
+                UnlockResult.Failure(e)
             } catch (e: VaultError) {
                 UnlockResult.Failure(e)
             } catch (t: Throwable) {
@@ -527,6 +538,9 @@ sealed interface CreateResult {
 sealed interface UnlockResult {
     data class Success(val vaultId: String) : UnlockResult
     data class WrongPassword(val retryAfterMillis: Long) : UnlockResult
+
+    /** کلید بازیابی اشتباه/نامعتبر است (rkWrap باز نشد) — جدا از رمز اصلی. */
+    data class WrongRecoveryKey(val retryAfterMillis: Long) : UnlockResult
     data class TooManyAttempts(val retryAfterMillis: Long) : UnlockResult
     data class Failure(val error: VaultError) : UnlockResult
 }

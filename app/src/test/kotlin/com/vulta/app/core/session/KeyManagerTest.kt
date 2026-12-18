@@ -180,7 +180,7 @@ class KeyManagerTest {
 
         keyManager.lock()
         val old = keyManager.unlockWithRecoveryKey(created.recoveryKey, "recovered pass 1".toCharArray())
-        assertThat(old).isInstanceOf(UnlockResult.WrongPassword::class.java)
+        assertThat(old).isInstanceOf(UnlockResult.WrongRecoveryKey::class.java)
 
         keyManager.lock()
         val fresh = keyManager.unlockWithRecoveryKey(newKey, "recovered pass 2".toCharArray())

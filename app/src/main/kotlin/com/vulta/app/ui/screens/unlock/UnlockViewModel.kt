@@ -102,6 +102,11 @@ class UnlockViewModel(app: Application) : AndroidViewModel(app) {
                 startCountdown(result.retryAfterMillis)
             }
 
+            is UnlockResult.WrongRecoveryKey -> {
+                _state.update { it.copy(busy = false, errorRes = com.vulta.app.R.string.err_recovery_invalid) }
+                startCountdown(result.retryAfterMillis)
+            }
+
             is UnlockResult.TooManyAttempts -> {
                 _state.update { it.copy(busy = false, errorRes = com.vulta.app.R.string.err_locked_out) }
                 startCountdown(result.retryAfterMillis)

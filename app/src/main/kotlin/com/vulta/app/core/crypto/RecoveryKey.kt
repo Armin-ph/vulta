@@ -71,7 +71,9 @@ object RecoveryKey {
         for (raw in input) {
             val c = raw.uppercaseChar()
             when (c) {
-                '-', ' ', '\u200C', '\u2010', '\u2011', '\u2012', '\u2013', '\u2014', '_' -> Unit
+                '-', ' ', '\u200C', '\u2010', '\u2011', '\u2012', '\u2013', '\u2014', '_',
+                // کنترل کاراکترهای bidi / BOM که در کپی‌پیست فارسی ممکن است بچسبند
+                '\u200E', '\u200F', '\uFEFF' -> Unit
                 'O' -> normalized.append('0')
                 'I', 'L' -> normalized.append('1')
                 else -> {

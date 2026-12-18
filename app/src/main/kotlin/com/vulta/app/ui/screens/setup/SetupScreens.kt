@@ -1,5 +1,8 @@
 package com.vulta.app.ui.screens.setup
 
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -56,12 +59,20 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.vulta.app.R
+import com.vulta.app.core.backup.BackupMode
+import com.vulta.app.core.backup.BackupPreview
+import com.vulta.app.ui.components.NoticeBox
+import com.vulta.app.ui.components.NoticeSeverity
+import com.vulta.app.ui.components.SecondaryButton
+import com.vulta.app.ui.screens.backup.BackupIo
 import com.vulta.app.ui.security.BiometricUnlock
 import com.vulta.app.ui.theme.VultaRadius
 import com.vulta.app.ui.theme.VultaSize
 import com.vulta.app.ui.theme.VultaSpacing
 import com.vulta.app.ui.theme.VultaTheme
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.fragment.app.FragmentActivity
 
 /**
@@ -86,6 +97,21 @@ fun SetupFlowScreen(
         if (state.finished) onFinished()
     }
 
+    // بازکردن فایل بکاپ از سیستم (SAF) — بایت‌ها به ViewModel می‌روند تا در Bundle ننشینند.
+    val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    val openLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri: Uri? ->
+        if (uri != null) {
+            scope.launch {
+                runCatching { withContext(Dispatchers.IO) { BackupIo.read(context, uri) } }
+                    .onSuccess { bytes -> vm.loadRestoreFile(bytes) }
+                    .onFailure { vm.showError(com.vulta.app.R.string.err_backup_corrupt) }
+            }
+        }
+    }
+
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -102,7 +128,11 @@ fun SetupFlowScreen(
             Spacer(Modifier.height(VultaSpacing.xxxl))
 
             when (state.step) {
-                SetupStep.INTRO -> IntroStep(onStart = vm::start)
+                SetupStep.INTRO -> IntroStep(
+                    onStart = vm::start,
+                    onRestore = vm::startRestore
+                )
+
                 SetupStep.PASSWORD -> PasswordStep(
                     busy = state.busy,
                     errorRes = state.errorRes,
@@ -121,6 +151,16 @@ fun SetupFlowScreen(
                     onCipher = vm::enableBiometric,
                     onSkip = vm::skipBiometric
                 )
+
+                SetupStep.RESTORE -> RestoreStep(
+                    busy = state.busy,
+                    errorRes = state.errorRes,
+                    preview = state.restorePreview,
+                    needsPassword = state.restoreNeedsPassword,
+                    onPickFile = { openLauncher.launch(arrayOf("*/*")) },
+                    onRestore = vm::restoreVault,
+                    onBack = vm::back
+                )
             }
 
             Spacer(Modifier.height(VultaSpacing.xxxl))
@@ -129,7 +169,7 @@ fun SetupFlowScreen(
 }
 
 @Composable
-private fun IntroStep(onStart: () -> Unit) {
+private fun IntroStep(onStart: () -> Unit, onRestore: () -> Unit) {
     val colors = VultaTheme.colors
 
     StepTitle(
@@ -146,6 +186,14 @@ private fun IntroStep(onStart: () -> Unit) {
     Spacer(Modifier.height(VultaSpacing.xxxl))
 
     PrimaryButton(text = stringResource(R.string.setup_intro_start), enabled = true, onClick = onStart)
+
+    Spacer(Modifier.height(VultaSpacing.m))
+
+    SecondaryButton(
+        text = stringResource(R.string.setup_restore_cta),
+        onClick = onRestore,
+        modifier = Modifier.fillMaxWidth()
+    )
 
     Spacer(Modifier.height(VultaSpacing.l))
     Text(
@@ -485,6 +533,149 @@ private fun BulletRow(textRes: Int) {
         )
     }
 }
+
+/**
+ * مرحله‌ی «بازگردانی از فایل بکاپ» در راه‌اندازی اولیه.
+ *
+ * دو حالت: فایل هنوز انتخاب نشده (شرح + دکمه‌ی انتخاب)، یا پیش‌نمایش فایل
+ * + رمز بکاپ + تأیید. بکاپ‌های «کلید دستگاه» (VAULT_KEY) روی نصب تازه قابل
+ * بازگردانی نیستند و مسدود با توضیح نمایش داده می‌شوند.
+ */
+@Composable
+private fun RestoreStep(
+    busy: Boolean,
+    errorRes: Int?,
+    preview: BackupPreview?,
+    needsPassword: Boolean,
+    onPickFile: () -> Unit,
+    onRestore: (CharArray?) -> Unit,
+    onBack: () -> Unit
+) {
+    val colors = VultaTheme.colors
+    var password by remember { mutableStateOf("") }
+
+    StepTitle(
+        title = stringResource(R.string.setup_restore_title),
+        subtitle = stringResource(R.string.setup_restore_subtitle)
+    )
+
+    Spacer(Modifier.height(VultaSpacing.xl))
+
+    if (preview == null) {
+        // ── فایل هنوز انتخاب نشده ──
+        Text(
+            text = stringResource(R.string.setup_restore_intro_note),
+            style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            color = colors.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(Modifier.height(VultaSpacing.xxl))
+
+        PrimaryButton(
+            text = stringResource(R.string.setup_restore_pick),
+            enabled = !busy,
+            busy = busy,
+            onClick = onPickFile
+        )
+
+        TextButton(onClick = onBack, enabled = !busy) {
+            Text(text = stringResource(R.string.common_back), color = colors.textSecondary)
+        }
+    } else {
+        // ── پیش‌نمایش فایل انتخاب‌شده ──
+        RestorePreviewRow(
+            stringResource(R.string.backup_preview_mode),
+            previewModeLabel(preview.mode)
+        )
+        RestorePreviewRow(
+            stringResource(R.string.backup_preview_items),
+            preview.itemCount.toString()
+        )
+
+        Spacer(Modifier.height(VultaSpacing.s))
+
+        if (!needsPassword) {
+            NoticeBox(
+                text = stringResource(R.string.setup_restore_blocked),
+                severity = NoticeSeverity.WARNING
+            )
+        } else {
+            Spacer(Modifier.height(VultaSpacing.m))
+            OutlinedTextField(
+                value = password,
+                onValueChange = { password = it },
+                label = { Text(stringResource(R.string.backup_password_label)) },
+                singleLine = true,
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(Modifier.height(VultaSpacing.xxl))
+
+            PrimaryButton(
+                text = stringResource(R.string.backup_restore_confirm),
+                enabled = !busy && password.isNotEmpty(),
+                busy = busy,
+                onClick = {
+                    onRestore(password.toCharArray())
+                    password = ""
+                }
+            )
+        }
+
+        Spacer(Modifier.height(VultaSpacing.l))
+        TextButton(onClick = onPickFile, enabled = !busy) {
+            Text(text = stringResource(R.string.setup_restore_pick), color = colors.primary)
+        }
+        TextButton(onClick = onBack, enabled = !busy) {
+            Text(text = stringResource(R.string.common_back), color = colors.textSecondary)
+        }
+    }
+
+    if (errorRes != null) {
+        Spacer(Modifier.height(VultaSpacing.s))
+        Text(
+            text = stringResource(errorRes),
+            style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            color = colors.coral,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
+    }
+}
+
+@Composable
+private fun RestorePreviewRow(label: String, value: String) {
+    val colors = VultaTheme.colors
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            color = colors.textSecondary,
+            modifier = Modifier.weight(1f)
+        )
+        Text(
+            text = value,
+            style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+            color = colors.textPrimary
+        )
+    }
+}
+
+@Composable
+private fun previewModeLabel(mode: BackupMode): String = stringResource(
+    if (mode == BackupMode.PASSWORD) {
+        R.string.backup_mode_password
+    } else {
+        R.string.backup_mode_device
+    }
+)
 
 @Composable
 private fun PasswordChecklist(issues: List<PasswordCheck>) {
