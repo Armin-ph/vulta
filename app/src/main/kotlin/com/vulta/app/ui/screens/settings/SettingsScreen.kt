@@ -560,9 +560,7 @@ private fun bugReportUrl(): String {
     val app = "Vulta ${BuildConfig.VERSION_NAME}"
     return BUG_REPORT_TEMPLATE_URL +
         "&title=" + URLEncoder.encode("[$device] [$android] $app — bug report", "UTF-8") +
-        "&body=" + URLEncoder.encode("Device: $device
-Android: $android
-App version: $app", "UTF-8")
+        "&body=" + URLEncoder.encode("Device: $device\nAndroid: $android\nApp version: $app", "UTF-8")
 }
 
 /** آدرس کیف کریپتو برای حمایت — شبکهٔ Gram (tonchain). */
