@@ -615,4 +615,7 @@
     <string name="settings_biometric_unavailable">روی این دستگاه در دسترس نیست</string>
     <string name="settings_biometric_enabled">ورود با اثر انگشت فعال شد</string>
     <string name="settings_biometric_disabled">ورود با اثر انگشت غیرفعال شد</string>
+
+    <string name="whatsnew_title">Vulta به‌روزرسانی شد</string>
+    <string name="whatsnew_version">نسخهٔ %1$s</string>
 </resources>

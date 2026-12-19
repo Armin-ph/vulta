@@ -2,6 +2,8 @@ package com.vulta.app.ui.screens.settings
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
+import java.net.URLEncoder
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -454,20 +456,17 @@ fun SettingsScreen(
                 InfoRow(
                     icon = Icons.Rounded.Code,
                     title = stringResource(R.string.about_github),
-                    titleTag = stringResource(R.string.common_soon_tag),
-                    onClick = { toast = soonText to ToastKind.INFO }
+                    onClick = { openExternal(context, GITHUB_URL) }
                 )
                 InfoRow(
                     icon = Icons.Rounded.Send,
                     title = stringResource(R.string.about_telegram),
-                    titleTag = stringResource(R.string.common_soon_tag),
-                    onClick = { toast = soonText to ToastKind.INFO }
+                    onClick = { openExternal(context, TELEGRAM_URL) }
                 )
                 InfoRow(
                     icon = Icons.Rounded.BugReport,
                     title = stringResource(R.string.about_bug_report),
-                    titleTag = stringResource(R.string.common_soon_tag),
-                    onClick = { toast = soonText to ToastKind.INFO }
+                    onClick = { openExternal(context, bugReportUrl()) }
                 )
             }
         }
@@ -546,6 +545,25 @@ private fun openExternal(context: android.content.Context, url: String) {
 
 /** لینک حمایت ریالی (Donito). */
 private const val DONITO_URL = "https://donito.me/armidev"
+
+
+private const val GITHUB_URL = "https://github.com/Armin-ph/vulta"
+private const val TELEGRAM_URL = "https://t.me/armidev"
+
+/** لینک فرم گزارش باگ گیت‌هاب — اطلاعات دستگاه/اندروید/نسخه به‌صورت خودکار در title و body. */
+private const val BUG_REPORT_TEMPLATE_URL =
+    "https://github.com/Armin-ph/vulta/issues/new?template=bug_report.yml"
+
+private fun bugReportUrl(): String {
+    val device = "${Build.MANUFACTURER} ${Build.MODEL}".trim()
+    val android = "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
+    val app = "Vulta ${BuildConfig.VERSION_NAME}"
+    return BUG_REPORT_TEMPLATE_URL +
+        "&title=" + URLEncoder.encode("[$device] [$android] $app — bug report", "UTF-8") +
+        "&body=" + URLEncoder.encode("Device: $device
+Android: $android
+App version: $app", "UTF-8")
+}
 
 /** آدرس کیف کریپتو برای حمایت — شبکهٔ Gram (tonchain). */
 private const val SUPPORT_WALLET_GRAM =

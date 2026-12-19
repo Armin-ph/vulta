@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vulta.app.R
+import com.vulta.app.BuildConfig
 import com.vulta.app.core.session.SessionState
 import com.vulta.app.data.backup.BackupScheduler
 import com.vulta.app.data.model.ItemType
@@ -49,6 +50,7 @@ import com.vulta.app.ui.screens.security.SecurityCenterScreen
 import com.vulta.app.ui.screens.settings.SettingsScreen
 import com.vulta.app.ui.screens.settings.UpdateSheet
 import com.vulta.app.ui.screens.settings.UpdateViewModel
+import com.vulta.app.ui.screens.settings.WhatsNewSheet
 import com.vulta.app.ui.screens.setup.SetupFlowScreen
 import com.vulta.app.ui.screens.splash.SplashScreen
 import com.vulta.app.ui.screens.tools.ToolsScreen
@@ -154,6 +156,18 @@ fun AppRoot(
     if (destination == RootDestination.HOME) {
         updateUi.release?.let { release ->
             UpdateSheet(release = release, onDismiss = updateVm::dismissRelease)
+        }
+    }
+
+    // «تازه‌ها» — اولین اجرا پس از نصب نسخهٔ جدید؛ فقط وقتی گاوصندوق باز است.
+    LaunchedEffect(destination) {
+        if (destination == RootDestination.HOME) {
+            updateVm.checkWhatsNewIfNeeded(BuildConfig.VERSION_NAME)
+        }
+    }
+    if (destination == RootDestination.HOME) {
+        updateUi.whatsNew?.let { release ->
+            WhatsNewSheet(release = release, onDismiss = updateVm::dismissWhatsNew)
         }
     }
 }

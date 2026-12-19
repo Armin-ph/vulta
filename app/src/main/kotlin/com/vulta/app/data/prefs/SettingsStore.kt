@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 /** حالت تم انتخابی کاربر. */
@@ -120,6 +121,19 @@ class SettingsStore(private val context: Context) {
         context.settingsDataStore.edit { it[KEY_UPDATE_CHECK] = enabled }
     }
 
+    /**
+     * آخرین نسخه‌ای که وضعیت «تازه‌ها» برایش مشخص شده؛ `null` = نصب تازه.
+     *
+     * عمداً بیرون از [AppSettings] است: فقط منطق آپدیت مصرفش می‌کند و نیازی
+     * به مشاهده‌ی reactive آن نیست.
+     */
+    suspend fun lastAppVersion(): String? =
+        context.settingsDataStore.data.map { it[KEY_LAST_APP_VERSION] }.first()
+
+    suspend fun setLastAppVersion(version: String) {
+        context.settingsDataStore.edit { it[KEY_LAST_APP_VERSION] = version }
+    }
+
     private fun String?.toThemeMode(): ThemeMode =
         ThemeMode.entries.firstOrNull { it.name == this } ?: ThemeMode.SYSTEM
 
@@ -144,5 +158,6 @@ class SettingsStore(private val context: Context) {
         private val KEY_AUTO_BACKUP = booleanPreferencesKey("auto_backup_enabled")
         private val KEY_BACKUP_RETENTION = intPreferencesKey("backup_retention")
         private val KEY_UPDATE_CHECK = booleanPreferencesKey("update_check_enabled")
+        private val KEY_LAST_APP_VERSION = stringPreferencesKey("last_app_version")
     }
 }

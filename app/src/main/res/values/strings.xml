@@ -615,4 +615,7 @@
     <string name="settings_biometric_unavailable">Not available on this device</string>
     <string name="settings_biometric_enabled">Fingerprint unlock enabled</string>
     <string name="settings_biometric_disabled">Fingerprint unlock disabled</string>
+
+    <string name="whatsnew_title">Vulta was updated</string>
+    <string name="whatsnew_version">Version %1$s</string>
 </resources>
