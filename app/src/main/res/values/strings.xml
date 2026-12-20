@@ -133,6 +133,8 @@
     <string name="home_lock_now">Lock now</string>
     <string name="home_unlocked_hint">Vault is unlocked. It locks automatically when you leave the app.</string>
     <string name="home_soon">Soon</string>
+    <string name="home_all_clear">All good — nothing needs attention</string>
+    <string name="home_support_sub">Help us keep Vulta better</string>
 
     <!-- Vault -->
     <string name="vault_title">My Vault</string>
@@ -200,6 +202,8 @@
     <string name="settings_auto_lock_minutes">After %1$d minutes in background</string>
     <string name="settings_lock_screen_off">Lock when the screen turns off</string>
     <string name="settings_lock_screen_off_sub">Recommended. Editable in Security Center.</string>
+    <string name="settings_block_screenshots">Block screenshots</string>
+    <string name="settings_block_screenshots_sub">Prevents screenshots and previews in recent apps</string>
     <string name="settings_version">Version %1$s (build %2$d)</string>
     <string name="settings_privacy">Privacy policy</string>
     <string name="settings_privacy_sub">Offline only — no data leaves this device</string>
@@ -595,6 +599,8 @@
     <string name="support_body">If Vulta is useful to you, you can support its development.</string>
     <string name="support_rial">Support (Rial)</string>
     <string name="support_crypto">Support with crypto</string>
+    <string name="support_rial_short">Rial</string>
+    <string name="support_crypto_short">Crypto</string>
     <string name="support_wallet_title">Crypto wallet</string>
     <string name="support_wallet_gram">Gram (tonchain)</string>
     <string name="support_wallet_copy">Copy address</string>

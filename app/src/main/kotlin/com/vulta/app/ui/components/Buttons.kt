@@ -96,7 +96,9 @@ fun SecondaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    /** رنگ اختیاری آیکون — پیش‌فرض همان رنگ متن. */
+    iconTint: Color? = null
 ) {
     val colors = VultaTheme.colors
 
@@ -116,7 +118,7 @@ fun SecondaryButton(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (enabled) colors.textPrimary else colors.textTertiary,
+                tint = iconTint ?: if (enabled) colors.textPrimary else colors.textTertiary,
                 modifier = Modifier.size(20.dp)
             )
             Spacer(Modifier.width(VultaSpacing.s))

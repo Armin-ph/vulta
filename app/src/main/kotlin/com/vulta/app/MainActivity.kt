@@ -3,6 +3,7 @@ package com.vulta.app
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.compose.setContent
@@ -45,7 +46,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        applySecureFlag()
+        applySecureFlag(enabled = true)
         enableEdgeToEdge()
 
         val graph = (application as VultaApplication).graph
@@ -62,6 +63,11 @@ class MainActivity : AppCompatActivity() {
 
             ApplyLanguageEffect(settings.language)
             SystemBarsEffect(darkTheme = darkTheme)
+
+            // منع اسکرین‌شات انتخاب کاربر است (پیش‌فرض روشن) → هر تغییر زنده اعمال می‌شود.
+            LaunchedEffect(settings.blockScreenshots) {
+                applySecureFlag(settings.blockScreenshots)
+            }
 
             VultaTheme(darkTheme = darkTheme) {
                 Surface(
@@ -91,6 +97,11 @@ class MainActivity : AppCompatActivity() {
                             graph.appScope.launchQuietly {
                                 graph.settingsStore.setUpdateCheckEnabled(enabled)
                             }
+                        },
+                        onBlockScreenshotsChange = { enabled ->
+                            graph.appScope.launchQuietly {
+                                graph.settingsStore.setBlockScreenshots(enabled)
+                            }
                         }
                     )
                 }
@@ -99,20 +110,21 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * در debug به‌صورت پیش‌فرض خاموش است تا بتوانید از صفحه اسکرین‌شات بگیرید.
-     * در release همیشه روشن است.
+     * FLAG_SECURE را بر اساس انتخاب کاربر در تنظیمات روشن/خاموش می‌کند.
+     * پیش‌فرض روشن است؛ در API 33+ وضعیت پیش‌نمایش Recents هم هماهنگ می‌شود.
      */
-    private fun applySecureFlag() {
-        if (!BuildConfig.DEBUG || FORCE_SECURE_IN_DEBUG) {
+    private fun applySecureFlag(enabled: Boolean) {
+        if (enabled) {
             window.setFlags(
                 WindowManager.LayoutParams.FLAG_SECURE,
                 WindowManager.LayoutParams.FLAG_SECURE
             )
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
         }
-    }
-
-    private companion object {
-        const val FORCE_SECURE_IN_DEBUG = false
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            setRecentsScreenshotEnabled(enabled)
+        }
     }
 }
 

@@ -36,6 +36,7 @@ import com.vulta.app.ui.theme.VultaRadius
 import com.vulta.app.ui.theme.VultaSize
 import com.vulta.app.ui.theme.VultaSpacing
 import com.vulta.app.ui.theme.VultaTheme
+import com.vulta.app.ui.theme.vultaSoftShadow
 
 /** آواتار گرد — حرف اول عنوان روی گرادیان. */
 @Composable
@@ -115,12 +116,14 @@ fun VaultRow(
     trashed: Boolean = false
 ) {
     val colors = VultaTheme.colors
+    val shape = RoundedCornerShape(VultaRadius.m)
 
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(VultaSize.listRow)
-            .clip(RoundedCornerShape(VultaRadius.m))
+            .vultaSoftShadow(shape, elevation = 6.dp)
+            .clip(shape)
             .background(
                 when {
                     selected -> colors.primary.copy(alpha = 0.10f)

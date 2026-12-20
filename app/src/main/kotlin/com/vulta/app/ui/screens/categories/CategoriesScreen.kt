@@ -48,6 +48,7 @@ import com.vulta.app.ui.components.VultaTopBar
 import com.vulta.app.ui.theme.VultaRadius
 import com.vulta.app.ui.theme.VultaSpacing
 import com.vulta.app.ui.theme.VultaTheme
+import com.vulta.app.ui.theme.vultaSoftShadow
 
 /**
  * دسته‌بندی‌ها (`docs/08` §۷٫۱۰) — شبکه‌ی کارت‌ها + ساخت دسته‌ی جدید.
@@ -175,9 +176,11 @@ private fun CategoryCard(
             .getOrDefault(Color.Gray)
     }
 
+    val shape = RoundedCornerShape(VultaRadius.m)
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(VultaRadius.m))
+            .vultaSoftShadow(shape, elevation = 8.dp)
+            .clip(shape)
             .background(colors.surface)
             .clickable(onClick = onClick)
             .padding(VultaSpacing.m)

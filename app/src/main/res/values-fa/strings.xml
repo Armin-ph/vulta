@@ -133,6 +133,8 @@
     <string name="home_lock_now">قفل کن</string>
     <string name="home_unlocked_hint">گاوصندوق باز است. با خروج از برنامه خودکار قفل می‌شود.</string>
     <string name="home_soon">به‌زودی</string>
+    <string name="home_all_clear">همه‌چیز مرتب است؛ موردی نیازمند توجه نیست</string>
+    <string name="home_support_sub">کمک کنید Vulta را بهتر نگه داریم</string>
 
     <!-- گاوصندوق -->
     <string name="vault_title">گاوصندوق من</string>
@@ -200,6 +202,8 @@
     <string name="settings_auto_lock_minutes">%1$d دقیقه بعد از رفتن به پس‌زمینه</string>
     <string name="settings_lock_screen_off">قفل با خاموش شدن صفحه</string>
     <string name="settings_lock_screen_off_sub">پیشنهاد می‌شود. قابل ویرایش در مرکز امنیت.</string>
+    <string name="settings_block_screenshots">ممنوعیت اسکرین‌شات</string>
+    <string name="settings_block_screenshots_sub">از گرفتن اسکرین‌شات و پیش‌نمایش در برنامه‌های اخیر جلوگیری می‌کند</string>
     <string name="settings_version">نسخه %1$s (بیلد %2$d)</string>
     <string name="settings_privacy">سیاست حریم خصوصی</string>
     <string name="settings_privacy_sub">فقط آفلاین — هیچ داده‌ای از دستگاه خارج نمی‌شود</string>
@@ -595,6 +599,8 @@
     <string name="support_body">اگر Vulta برایت مفید است، می‌توانی از توسعه‌اش حمایت کنی</string>
     <string name="support_rial">حمایت ریالی</string>
     <string name="support_crypto">حمایت با کریپتو</string>
+    <string name="support_rial_short">با ریال</string>
+    <string name="support_crypto_short">با کریپتو</string>
     <string name="support_wallet_title">کیف رمزنگاری</string>
     <string name="support_wallet_gram">Gram (tonchain)</string>
     <string name="support_wallet_copy">کپی آدرس</string>

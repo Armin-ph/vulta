@@ -50,7 +50,14 @@ data class AppSettings(
      * پیش‌فرض **خاموش** است (وعده‌ی README: آپدیت‌چک اختیاری است و روشن نیست).
      * یک GET به api.github.com — فقط اگر این کلید روشن باشد.
      */
-    val updateCheckEnabled: Boolean = false
+    val updateCheckEnabled: Boolean = false,
+    /**
+     * جلوگیری از اسکرین‌شات و پیش‌نمایش در Recents (FLAG_SECURE).
+     *
+     * پیش‌فرض روشن است (رفتار امن قبلی)؛ کاربر می‌تواند از تنظیمات خاموشش کند
+     * تا بتواند اسکرین‌شات بگیرد.
+     */
+    val blockScreenshots: Boolean = true
 )
 
 private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(
@@ -77,7 +84,8 @@ class SettingsStore(private val context: Context) {
             autoBackupEnabled = prefs[KEY_AUTO_BACKUP] ?: false,
             backupRetention = (prefs[KEY_BACKUP_RETENTION] ?: DEFAULT_BACKUP_RETENTION)
                 .coerceIn(MIN_BACKUP_RETENTION, MAX_BACKUP_RETENTION),
-            updateCheckEnabled = prefs[KEY_UPDATE_CHECK] ?: false
+            updateCheckEnabled = prefs[KEY_UPDATE_CHECK] ?: false,
+            blockScreenshots = prefs[KEY_BLOCK_SCREENSHOTS] ?: true
         )
     }
 
@@ -121,6 +129,10 @@ class SettingsStore(private val context: Context) {
         context.settingsDataStore.edit { it[KEY_UPDATE_CHECK] = enabled }
     }
 
+    suspend fun setBlockScreenshots(enabled: Boolean) {
+        context.settingsDataStore.edit { it[KEY_BLOCK_SCREENSHOTS] = enabled }
+    }
+
     /**
      * آخرین نسخه‌ای که وضعیت «تازه‌ها» برایش مشخص شده؛ `null` = نصب تازه.
      *
@@ -158,6 +170,7 @@ class SettingsStore(private val context: Context) {
         private val KEY_AUTO_BACKUP = booleanPreferencesKey("auto_backup_enabled")
         private val KEY_BACKUP_RETENTION = intPreferencesKey("backup_retention")
         private val KEY_UPDATE_CHECK = booleanPreferencesKey("update_check_enabled")
+        private val KEY_BLOCK_SCREENSHOTS = booleanPreferencesKey("block_screenshots")
         private val KEY_LAST_APP_VERSION = stringPreferencesKey("last_app_version")
     }
 }

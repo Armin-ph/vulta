@@ -1,7 +1,5 @@
 package com.vulta.app.ui.screens.settings
 
-import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import java.net.URLEncoder
 import androidx.compose.foundation.background
@@ -22,10 +20,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.AccountBalanceWallet
+import androidx.compose.material.icons.rounded.CurrencyBitcoin
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Info
@@ -36,6 +33,7 @@ import androidx.compose.material.icons.rounded.Security
 import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Update
+import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -50,11 +48,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -70,6 +65,8 @@ import com.vulta.app.data.prefs.AppSettings
 import com.vulta.app.data.prefs.ThemeMode
 import com.vulta.app.service.autofill.AutofillStatus
 import com.vulta.app.ui.security.BiometricUnlock
+import com.vulta.app.ui.components.CryptoWalletSheet
+import com.vulta.app.ui.components.DONITO_URL
 import com.vulta.app.ui.components.InfoRow
 import com.vulta.app.ui.components.PillChip
 import com.vulta.app.ui.components.PrimaryButton
@@ -79,6 +76,7 @@ import com.vulta.app.ui.components.ToastKind
 import com.vulta.app.ui.components.VultaCard
 import com.vulta.app.ui.components.VultaSheet
 import com.vulta.app.ui.components.VultaToast
+import com.vulta.app.ui.components.openExternal
 import com.vulta.app.ui.theme.VultaRadius
 import com.vulta.app.ui.theme.VultaSpacing
 import com.vulta.app.ui.theme.VultaTheme
@@ -98,6 +96,7 @@ fun SettingsScreen(
     onAutofillEnabledChange: (Boolean) -> Unit,
     onLockAfterAutofillChange: (Boolean) -> Unit,
     onUpdateCheckEnabledChange: (Boolean) -> Unit,
+    onBlockScreenshotsChange: (Boolean) -> Unit,
     onLockNow: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -314,6 +313,15 @@ fun SettingsScreen(
                     )
                 }
 
+                // ── منع اسکرین‌شات — انتخاب کاربر (پیش‌فرض روشن، FLAG_SECURE) ──
+                SwitchRow(
+                    icon = Icons.Rounded.VisibilityOff,
+                    title = stringResource(R.string.settings_block_screenshots),
+                    subtitle = stringResource(R.string.settings_block_screenshots_sub),
+                    checked = settings.blockScreenshots,
+                    onCheckedChange = onBlockScreenshotsChange
+                )
+
                 // ── ورود با اثر انگشت — ثبت مجدد پس از Restore (deviceWrap در بکاپ نیست) ──
                 BiometricSettingsRow(
                     wrapExists = biometricUi.wrapExists,
@@ -487,14 +495,16 @@ fun SettingsScreen(
                 Spacer(Modifier.height(VultaSpacing.m))
                 Row(horizontalArrangement = Arrangement.spacedBy(VultaSpacing.s)) {
                     SecondaryButton(
-                        text = stringResource(R.string.support_rial),
+                        text = stringResource(R.string.support_rial_short),
                         icon = Icons.Rounded.Payments,
+                        iconTint = colors.amber,
                         onClick = { openExternal(context, DONITO_URL) },
                         modifier = Modifier.weight(1f)
                     )
                     SecondaryButton(
-                        text = stringResource(R.string.support_crypto),
-                        icon = Icons.Rounded.AccountBalanceWallet,
+                        text = stringResource(R.string.support_crypto_short),
+                        icon = Icons.Rounded.CurrencyBitcoin,
+                        iconTint = colors.amber,
                         onClick = { showCryptoWallet = true },
                         modifier = Modifier.weight(1f)
                     )
@@ -536,17 +546,7 @@ fun SettingsScreen(
     }
 }
 
-/** بازکردن لینک بیرونی — اگر مرورگری نبود بی‌صدا رد می‌شود. */
-private fun openExternal(context: android.content.Context, url: String) {
-    runCatching {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-    }
-}
-
-/** لینک حمایت ریالی (Donito). */
-private const val DONITO_URL = "https://donito.me/armidev"
-
-
+/** لینک‌های بخش «درباره» — فقط وبسایت هنوز نداریم. */
 private const val GITHUB_URL = "https://github.com/Armin-ph/vulta"
 private const val TELEGRAM_URL = "https://t.me/armidev"
 
@@ -561,53 +561,6 @@ private fun bugReportUrl(): String {
     return BUG_REPORT_TEMPLATE_URL +
         "&title=" + URLEncoder.encode("[$device] [$android] $app — bug report", "UTF-8") +
         "&body=" + URLEncoder.encode("Device: $device\nAndroid: $android\nApp version: $app", "UTF-8")
-}
-
-/** آدرس کیف کریپتو برای حمایت — شبکهٔ Gram (tonchain). */
-private const val SUPPORT_WALLET_GRAM =
-    "UQD2MR9CGSTUcq4jv6RIpUtKg1x20pzuFEg-gO1f5-XGPf3i"
-
-/**
- * شیت کیف کریپتو — آدرس عمومی با فونت monospace و دکمهٔ کپی.
- * کپی با LocalClipboardManager انجام می‌شود (ClipboardGuard برای رازها است؛
- * این آدرس عمومی است و نیازی به پاک‌سازی ۳۰ ثانیه‌ای ندارد).
- */
-@Composable
-private fun CryptoWalletSheet(
-    onDismiss: () -> Unit,
-    onCopied: () -> Unit
-) {
-    val clipboard = LocalClipboardManager.current
-
-    VultaSheet(title = stringResource(R.string.support_wallet_title), onDismiss = onDismiss) {
-        Text(
-            text = stringResource(R.string.support_wallet_gram),
-            style = MaterialTheme.typography.labelMedium,
-            color = VultaTheme.colors.textTertiary
-        )
-        Spacer(Modifier.height(VultaSpacing.xs))
-        Text(
-            text = SUPPORT_WALLET_GRAM,
-            style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
-            color = VultaTheme.colors.textPrimary,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(VultaRadius.s))
-                .background(VultaTheme.colors.surfaceSunken)
-                .border(1.dp, VultaTheme.colors.border, RoundedCornerShape(VultaRadius.s))
-                .padding(VultaSpacing.m)
-        )
-        Spacer(Modifier.height(VultaSpacing.m))
-        PrimaryButton(
-            text = stringResource(R.string.support_wallet_copy),
-            icon = Icons.Rounded.ContentCopy,
-            onClick = {
-                clipboard.setText(AnnotatedString(SUPPORT_WALLET_GRAM))
-                onCopied()
-            },
-            modifier = Modifier.fillMaxWidth()
-        )
-    }
 }
 
 /**

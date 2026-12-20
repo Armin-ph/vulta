@@ -30,9 +30,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.vulta.app.ui.theme.VultaRadius
-import com.vulta.app.ui.theme.VultaSize
 import com.vulta.app.ui.theme.VultaSpacing
 import com.vulta.app.ui.theme.VultaTheme
+import com.vulta.app.ui.theme.vultaSoftShadow
 
 /**
  * نوار بالا — بازگشت + عنوان وسط + اکشن‌ها.
@@ -107,7 +107,8 @@ data class BottomTab(
 enum class TabRoute { HOME, VAULT, TOOLS, SETTINGS }
 
 /**
- * نوار پایین با pill فعال.
+ * نوار پایین شناور — نوار سفیدِ گوشه‌گرد با سایه‌ی نرم، بالای لبه‌ی پایین.
+ * تب فعال: آیکون پر (Rounded) + متن primary + خط کوتاه زیر متن؛ غیرفعال: خاکستری.
  *
  * نکته‌ی RTL: ترتیب تب‌ها با Row معمولی می‌آید، پس در فارسی «خانه» سمت راست
  * است — همان چیزی که سند §۱۰ می‌خواهد. هیچ offset مطلقی استفاده نمی‌شود.
@@ -120,13 +121,16 @@ fun VultaBottomBar(
     modifier: Modifier = Modifier
 ) {
     val colors = VultaTheme.colors
+    val barShape = RoundedCornerShape(VultaRadius.xl)
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(VultaSize.bottomBar)
+            .padding(horizontal = VultaSpacing.m, vertical = VultaSpacing.s)
+            .vultaSoftShadow(barShape, elevation = 16.dp)
+            .clip(barShape)
             .background(colors.bgElevated)
-            .padding(horizontal = VultaSpacing.s),
+            .padding(horizontal = VultaSpacing.xs, vertical = VultaSpacing.xs),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
@@ -141,34 +145,26 @@ fun VultaBottomBar(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(VultaRadius.pill))
-                        .background(
-                            if (selected) {
-                                Brush.horizontalGradient(
-                                    listOf(colors.gradientStart, colors.gradientEnd)
-                                )
-                            } else {
-                                Brush.horizontalGradient(listOf(Color.Transparent, Color.Transparent))
-                            }
-                        )
-                        .padding(horizontal = VultaSpacing.m, vertical = 4.dp)
-                ) {
-                    Icon(
-                        imageVector = if (selected) tab.activeIcon else tab.icon,
-                        contentDescription = tab.label,
-                        tint = if (selected) Color.White else colors.textTertiary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-                Spacer(Modifier.height(2.dp))
+                Icon(
+                    imageVector = if (selected) tab.activeIcon else tab.icon,
+                    contentDescription = tab.label,
+                    tint = if (selected) colors.primary else colors.textTertiary,
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(Modifier.height(VultaSpacing.xs))
                 Text(
                     text = tab.label,
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (selected) colors.textPrimary else colors.textTertiary,
+                    color = if (selected) colors.primary else colors.textTertiary,
                     textAlign = TextAlign.Center,
                     maxLines = 1
+                )
+                Spacer(Modifier.height(3.dp))
+                Box(
+                    modifier = Modifier
+                        .size(width = 18.dp, height = 2.dp)
+                        .clip(RoundedCornerShape(VultaRadius.pill))
+                        .background(if (selected) colors.primary else Color.Transparent)
                 )
             }
         }

@@ -10,14 +10,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Star
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -85,6 +85,7 @@ fun AppRoot(
     onAutofillEnabledChange: (Boolean) -> Unit,
     onLockAfterAutofillChange: (Boolean) -> Unit,
     onUpdateCheckEnabledChange: (Boolean) -> Unit,
+    onBlockScreenshotsChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showSplash by remember { mutableStateOf(true) }
@@ -146,6 +147,7 @@ fun AppRoot(
                 onLockAfterAutofillChange = onLockAfterAutofillChange,
                 onLockNow = { graph.lockController.lockNow() },
                 onUpdateCheckEnabledChange = onUpdateCheckEnabledChange,
+                onBlockScreenshotsChange = onBlockScreenshotsChange,
                 modifier = modifier
             )
         }
@@ -187,6 +189,7 @@ private fun MainShell(
     onAutofillEnabledChange: (Boolean) -> Unit,
     onLockAfterAutofillChange: (Boolean) -> Unit,
     onUpdateCheckEnabledChange: (Boolean) -> Unit,
+    onBlockScreenshotsChange: (Boolean) -> Unit,
     onLockNow: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -206,25 +209,25 @@ private fun MainShell(
             route = TabRoute.HOME,
             label = stringResource(R.string.tab_home),
             icon = Icons.Outlined.Home,
-            activeIcon = Icons.Filled.Home
+            activeIcon = Icons.Rounded.Home
         ),
         BottomTab(
             route = TabRoute.VAULT,
             label = stringResource(R.string.tab_vault),
             icon = Icons.Outlined.Shield,
-            activeIcon = Icons.Filled.Shield
+            activeIcon = Icons.Rounded.Shield
         ),
         BottomTab(
             route = TabRoute.TOOLS,
             label = stringResource(R.string.tab_tools),
             icon = Icons.Outlined.Star,
-            activeIcon = Icons.Filled.Star
+            activeIcon = Icons.Rounded.Star
         ),
         BottomTab(
             route = TabRoute.SETTINGS,
             label = stringResource(R.string.tab_settings),
             icon = Icons.Outlined.Settings,
-            activeIcon = Icons.Filled.Settings
+            activeIcon = Icons.Rounded.Settings
         )
     )
 
@@ -328,6 +331,7 @@ private fun MainShell(
                         onOpenSettings = { tab = TabRoute.SETTINGS },
                         onOpenSecurity = { routeKey = VaultRoute.Security.toKey() },
                         onOpenBackup = { routeKey = VaultRoute.Backup.toKey() },
+                        onOpenAuthenticator = { routeKey = VaultRoute.Authenticator.toKey() },
                         onLockNow = onLockNow
                     )
 
@@ -357,6 +361,7 @@ private fun MainShell(
                         onAutofillEnabledChange = onAutofillEnabledChange,
                         onLockAfterAutofillChange = onLockAfterAutofillChange,
                         onUpdateCheckEnabledChange = onUpdateCheckEnabledChange,
+                        onBlockScreenshotsChange = onBlockScreenshotsChange,
                         onLockNow = onLockNow
                     )
                 }

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.vulta.app.ui.theme.VultaRadius
 import com.vulta.app.ui.theme.VultaSpacing
 import com.vulta.app.ui.theme.VultaTheme
+import com.vulta.app.ui.theme.vultaSoftShadow
 
 /** کارت پایه‌ی سطح — تنها شکل مجاز کارت در پروژه. */
 @Composable
@@ -42,11 +44,13 @@ fun VultaCard(
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
     val colors = VultaTheme.colors
+    val shape = RoundedCornerShape(VultaRadius.m)
     val base = modifier
         .fillMaxWidth()
-        .clip(RoundedCornerShape(VultaRadius.m))
+        .vultaSoftShadow(shape, elevation = 10.dp)
+        .clip(shape)
         .background(colors.surface)
-        .border(1.dp, colors.border, RoundedCornerShape(VultaRadius.m))
+        .border(1.dp, colors.border, shape)
 
     Column(
         modifier = if (onClick != null) base.clickable(onClick = onClick) else base
@@ -58,6 +62,8 @@ fun VultaCard(
 /**
  * کارت ۲ ستونه‌ی صفحه اصلی — آیکون در دایره‌ی رنگ‌ملایم، عنوان، زیرعنوان.
  * `enabled=false` یعنی «به‌زودی» (فاز بعد) — با رنگ خنثی، نه مخفی.
+ * `showChevron` فلش انتهای کارت را اضافه می‌کند (AutoMirrored → در RTL خودش
+ * به چپ آینه می‌شود).
  */
 @Composable
 fun QuickTile(
@@ -67,48 +73,66 @@ fun QuickTile(
     tint: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    showChevron: Boolean = false
 ) {
     val colors = VultaTheme.colors
+    val shape = RoundedCornerShape(VultaRadius.m)
 
-    Column(
+    Row(
         modifier = modifier
-            .clip(RoundedCornerShape(VultaRadius.m))
+            .vultaSoftShadow(shape, elevation = 8.dp)
+            .clip(shape)
             .background(colors.surface)
-            .border(1.dp, colors.border, RoundedCornerShape(VultaRadius.m))
+            .border(1.dp, colors.border, shape)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(VultaSpacing.l),
-        verticalArrangement = Arrangement.spacedBy(VultaSpacing.s)
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(40.dp)
-                .clip(CircleShape)
-                .background(if (enabled) tint.copy(alpha = 0.16f) else colors.surfaceHigh),
-            contentAlignment = Alignment.Center
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(VultaSpacing.s)
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = if (enabled) tint else colors.textTertiary,
-                modifier = Modifier.size(20.dp)
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(if (enabled) tint.copy(alpha = 0.16f) else colors.surfaceHigh),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = if (enabled) tint else colors.textTertiary,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (enabled) colors.textPrimary else colors.textTertiary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.textSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
 
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            color = if (enabled) colors.textPrimary else colors.textTertiary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Text(
-            text = subtitle,
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.textSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+        if (showChevron) {
+            Spacer(Modifier.size(VultaSpacing.s))
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                contentDescription = null,
+                tint = if (enabled) colors.textTertiary else colors.textTertiary.copy(alpha = 0.5f),
+                modifier = Modifier.size(18.dp)
+            )
+        }
     }
 }
 

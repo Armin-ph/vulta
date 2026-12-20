@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -27,12 +29,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -274,6 +279,128 @@ fun TotpRing(
                 text = remaining.toString(),
                 style = MaterialTheme.typography.labelSmall,
                 color = if (urgent) colors.amber else colors.textTertiary
+            )
+        }
+    }
+}
+
+/**
+ * نسخهٔ Hero گیج امتیاز — مخصوص کارت گرادیانی صفحهٔ اصلی.
+ * ریل و عدد سفید-نیمه‌شفاف تا روی گرادیان آبی/بنفش بخوابد؛ قوس با رنگ باندِ
+ * امنیت (سبز/کهربایی/قرمز) که کمی به سفید متمایل شده تا روی پس‌زمینهٔ تیره
+ * برجسته بماند. انیمیشن و منطق امتیاز همان [ScoreGauge] است — هیچ داده‌ی
+ * جدیدی اینجا محاسبه نمی‌شود.
+ */
+@Composable
+fun ScoreGaugeHero(
+    score: Int?,
+    modifier: Modifier = Modifier
+) {
+    val colors = VultaTheme.colors
+    val clamped = (score ?: 0).coerceIn(0, 100)
+    var appeared by remember { mutableStateOf(false) }
+    LaunchedEffect(score) {
+        appeared = false
+        delay(80)
+        appeared = true
+    }
+    val sweep by animateFloatAsState(
+        targetValue = if (appeared) clamped / 100f * 180f else 0f,
+        animationSpec = tween(durationMillis = 800),
+        label = "gauge_hero_sweep"
+    )
+
+    val bandColor = when {
+        clamped >= 70 -> colors.mint
+        clamped >= 40 -> colors.amber
+        else -> colors.coral
+    }
+    val arcColor = lerp(bandColor, Color.White, 0.2f)
+
+    Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(2.15f)
+                .clipToBounds()
+        ) {
+            val stroke = 16.dp.toPx()
+            val inset = stroke / 2 + 2.dp.toPx()
+            val diameter = size.width - inset * 2
+            // مرکز دایره روی خط پایین بوم → نیم‌دایره‌ی بالا رندر می‌شود
+            val topLeft = Offset(inset, size.height - diameter / 2)
+            val arcSize = Size(diameter, diameter)
+
+            // هالهٔ سفید برای امتیاز ۹۰+
+            if (clamped >= 90 && score != null) {
+                drawArc(
+                    color = Color.White.copy(alpha = 0.20f),
+                    startAngle = 180f,
+                    sweepAngle = -180f,
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = arcSize,
+                    style = Stroke(width = stroke * 1.7f, cap = StrokeCap.Round)
+                )
+            }
+
+            // ریل
+            drawArc(
+                color = Color.White.copy(alpha = 0.28f),
+                startAngle = 180f,
+                sweepAngle = -180f,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = stroke, cap = StrokeCap.Round)
+            )
+
+            // مقدار — از پایه‌ی چپ به راست
+            if (sweep > 0f) {
+                drawArc(
+                    brush = Brush.linearGradient(
+                        colors = listOf(arcColor, lerp(arcColor, Color.White, 0.45f)),
+                        start = Offset(topLeft.x, topLeft.y + diameter / 2),
+                        end = Offset(topLeft.x + diameter, topLeft.y + diameter / 2)
+                    ),
+                    startAngle = 180f,
+                    sweepAngle = -sweep,
+                    useCenter = false,
+                    topLeft = topLeft,
+                    size = arcSize,
+                    style = Stroke(width = stroke, cap = StrokeCap.Round)
+                )
+            }
+        }
+
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            if (score != null) {
+                Box(
+                    modifier = Modifier
+                        .size(22.dp)
+                        .clip(CircleShape)
+                        .background(bandColor),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Check,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(14.dp)
+                    )
+                }
+                Spacer(Modifier.height(VultaSpacing.xs))
+            }
+            Text(
+                text = if (score == null) "—" else clamped.toString(),
+                style = MaterialTheme.typography.displaySmall,
+                color = Color.White,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = "/ 100",
+                style = MaterialTheme.typography.labelSmall,
+                color = Color.White.copy(alpha = 0.7f)
             )
         }
     }
