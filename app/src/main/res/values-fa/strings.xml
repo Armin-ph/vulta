@@ -112,6 +112,7 @@
     <string name="tab_settings">تنظیمات</string>
     <string name="common_soon">در فاز بعدی می‌آید</string>
     <string name="common_soon_tag">(بزودی)</string>
+    <string name="common_soon_badge">به‌زودی</string>
 
     <!-- خانه -->
     <string name="home_score_title">امتیاز امنیت</string>

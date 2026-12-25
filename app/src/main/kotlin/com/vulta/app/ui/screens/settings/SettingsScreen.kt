@@ -73,6 +73,7 @@ import com.vulta.app.ui.components.PrimaryButton
 import com.vulta.app.ui.components.SecondaryButton
 import com.vulta.app.ui.components.SectionHeader
 import com.vulta.app.ui.components.ToastKind
+import com.vulta.app.ui.components.UpcomingFeature
 import com.vulta.app.ui.components.VultaCard
 import com.vulta.app.ui.components.VultaSheet
 import com.vulta.app.ui.components.VultaToast
@@ -104,7 +105,6 @@ fun SettingsScreen(
     var toast by remember { mutableStateOf<Pair<String, ToastKind>?>(null) }
     var showPrivacy by remember { mutableStateOf(false) }
     var showCryptoWallet by remember { mutableStateOf(false) }
-    val soonText = stringResource(R.string.common_soon)
     val checkingText = stringResource(R.string.update_checking)
     val context = LocalContext.current
 
@@ -266,51 +266,46 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.settings_lock_now_sub),
                     onClick = onLockNow
                 )
-                InfoRow(
-                    icon = Icons.Rounded.Timer,
-                    title = stringResource(R.string.settings_auto_lock),
-                    titleTag = stringResource(R.string.common_soon_tag),
-                    subtitle = autoLockLabel(settings.autoLockMinutes),
-                    onClick = { toast = soonText to ToastKind.INFO }
-                )
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = VultaSpacing.s, vertical = VultaSpacing.xs),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    androidx.compose.material3.Icon(
-                        imageVector = Icons.Rounded.Security,
-                        contentDescription = null,
-                        tint = colors.textSecondary,
-                        modifier = Modifier.padding(end = VultaSpacing.m)
+                UpcomingFeature {
+                    InfoRow(
+                        icon = Icons.Rounded.Timer,
+                        title = stringResource(R.string.settings_auto_lock),
+                        subtitle = autoLockLabel(settings.autoLockMinutes)
                     )
-                    Column(modifier = Modifier.weight(1f)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                }
+                UpcomingFeature {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = VultaSpacing.s, vertical = VultaSpacing.xs),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        androidx.compose.material3.Icon(
+                            imageVector = Icons.Rounded.Security,
+                            contentDescription = null,
+                            tint = colors.textSecondary,
+                            modifier = Modifier.padding(end = VultaSpacing.m)
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = stringResource(R.string.settings_lock_screen_off),
                                 style = MaterialTheme.typography.bodyLarge,
-                                color = colors.textPrimary
+                                color = colors.textPrimary,
+                                maxLines = 2
                             )
-                            Spacer(Modifier.width(VultaSpacing.xs))
                             Text(
-                                text = stringResource(R.string.common_soon_tag),
+                                text = stringResource(R.string.settings_lock_screen_off_sub),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = colors.textTertiary
+                                color = colors.textSecondary
                             )
                         }
-                        Text(
-                            text = stringResource(R.string.settings_lock_screen_off_sub),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colors.textSecondary
+                        // خواندنی است، نه قابل‌تغییر: تنظیم در فاز ۷ قابل ویرایش می‌شود
+                        Switch(
+                            checked = settings.lockOnScreenOff,
+                            onCheckedChange = null,
+                            enabled = false
                         )
                     }
-                    // خواندنی است، نه قابل‌تغییر: تنظیم در فاز ۷ قابل ویرایش می‌شود
-                    Switch(
-                        checked = settings.lockOnScreenOff,
-                        onCheckedChange = null,
-                        enabled = false
-                    )
                 }
 
                 // ── منع اسکرین‌شات — انتخاب کاربر (پیش‌فرض روشن، FLAG_SECURE) ──
@@ -455,12 +450,12 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.settings_privacy_sub),
                     onClick = { showPrivacy = true }
                 )
-                InfoRow(
-                    icon = Icons.Rounded.Language,
-                    title = stringResource(R.string.about_website),
-                    titleTag = stringResource(R.string.common_soon_tag),
-                    onClick = { toast = soonText to ToastKind.INFO }
-                )
+                UpcomingFeature {
+                    InfoRow(
+                        icon = Icons.Rounded.Language,
+                        title = stringResource(R.string.about_website)
+                    )
+                }
                 InfoRow(
                     icon = Icons.Rounded.Code,
                     title = stringResource(R.string.about_github),

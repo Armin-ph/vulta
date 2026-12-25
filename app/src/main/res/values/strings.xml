@@ -112,6 +112,7 @@
     <string name="tab_settings">Settings</string>
     <string name="common_soon">Coming in a later phase</string>
     <string name="common_soon_tag">(Soon)</string>
+    <string name="common_soon_badge">Soon</string>
 
     <!-- Home -->
     <string name="home_score_title">Security score</string>

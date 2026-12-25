@@ -253,6 +253,8 @@ fun InfoRow(
                     text = title,
                     style = MaterialTheme.typography.bodyLarge,
                     color = colors.textPrimary,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                     // fill = false: اگر جا کم آمد، عنوان بشکند نه اینکه تگ را به
                     // ستون چند حرفی له کند (باگ نمایش عمودی «(Soon)» در انگلیسی).
                     modifier = Modifier.weight(1f, fill = false)

@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -21,18 +20,13 @@ import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.vulta.app.R
 import com.vulta.app.ui.components.InfoRow
-import com.vulta.app.ui.components.ToastKind
+import com.vulta.app.ui.components.UpcomingFeature
 import com.vulta.app.ui.components.VultaCard
-import com.vulta.app.ui.components.VultaToast
 import com.vulta.app.ui.theme.VultaSpacing
 import com.vulta.app.ui.theme.VultaTheme
 
@@ -54,8 +48,6 @@ fun ToolsScreen(
     modifier: Modifier = Modifier
 ) {
     val colors = VultaTheme.colors
-    var toast by remember { mutableStateOf<Pair<String, ToastKind>?>(null) }
-    val soonText = stringResource(R.string.common_soon)
 
     Column(
         modifier = modifier
@@ -118,13 +110,13 @@ fun ToolsScreen(
 
         VultaCard {
             Column(modifier = Modifier.padding(VultaSpacing.s)) {
-                InfoRow(
-                    icon = Icons.Rounded.Sync,
-                    title = stringResource(R.string.tools_sync),
-                    titleTag = stringResource(R.string.common_soon_tag),
-                    subtitle = soonText,
-                    onClick = { toast = soonText to ToastKind.INFO }
-                )
+                UpcomingFeature {
+                    InfoRow(
+                        icon = Icons.Rounded.Sync,
+                        title = stringResource(R.string.tools_sync),
+                        subtitle = stringResource(R.string.common_soon)
+                    )
+                }
                 InfoRow(
                     icon = Icons.Rounded.Restore,
                     title = stringResource(R.string.tools_trash),
@@ -141,15 +133,6 @@ fun ToolsScreen(
         }
 
         Spacer(Modifier.height(VultaSpacing.xxl))
-
-        VultaToast(
-            message = toast?.first,
-            kind = toast?.second ?: ToastKind.INFO,
-            onDismissed = { toast = null },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = VultaSpacing.m)
-        )
     }
 }
 

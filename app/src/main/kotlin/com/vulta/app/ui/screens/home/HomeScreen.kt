@@ -62,6 +62,7 @@ import com.vulta.app.ui.components.QuickTile
 import com.vulta.app.ui.components.ScoreGaugeHero
 import com.vulta.app.ui.components.SectionHeader
 import com.vulta.app.ui.components.SupportBanner
+import com.vulta.app.ui.components.UpcomingFeature
 import com.vulta.app.ui.components.openExternal
 import com.vulta.app.ui.theme.VultaRadius
 import com.vulta.app.ui.theme.VultaSpacing
@@ -139,16 +140,18 @@ fun HomeScreen(
                 showChevron = true,
                 modifier = Modifier.weight(1f)
             )
-            QuickTile(
-                icon = Icons.Rounded.Sync,
-                title = stringResource(R.string.home_tile_sync),
-                subtitle = stringResource(R.string.home_soon),
-                tint = colors.gradientEnd,
-                onClick = onOpenTools,
-                enabled = false,
-                showChevron = true,
-                modifier = Modifier.weight(1f)
-            )
+            UpcomingFeature(modifier = Modifier.weight(1f)) {
+                QuickTile(
+                    icon = Icons.Rounded.Sync,
+                    title = stringResource(R.string.home_tile_sync),
+                    subtitle = stringResource(R.string.home_soon),
+                    tint = colors.gradientEnd,
+                    onClick = onOpenTools,
+                    enabled = false,
+                    showChevron = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         }
 
         Spacer(Modifier.height(VultaSpacing.m))
