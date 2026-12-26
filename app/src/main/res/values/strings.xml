@@ -592,6 +592,15 @@
     <string name="update_notes_empty">No release notes were published for this version.</string>
     <string name="update_get">Get the new version</string>
     <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading update…</string>
+    <string name="update_downloading_progress">Downloading… %1$d%%</string>
+    <string name="update_verifying">Verifying file…</string>
+    <string name="update_download_failed">Update download failed; try again</string>
+    <string name="update_apk_invalid">The downloaded file is not valid and was not installed</string>
+    <string name="update_no_apk">No download file was found for this release</string>
+    <string name="update_install">Install update</string>
+    <string name="update_retry">Try again</string>
+    <string name="update_install_permission">To install, allow \"Install unknown apps\" for Vulta</string>
     <string name="about_website">Website</string>
     <string name="about_github">Project on GitHub</string>
     <string name="about_telegram">Telegram channel</string>

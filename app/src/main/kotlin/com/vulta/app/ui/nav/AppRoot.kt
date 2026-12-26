@@ -157,7 +157,14 @@ fun AppRoot(
     // فقط در حالت باز (HOME) نشان داده می‌شود تا روی صفحهٔ قفل نیفتد.
     if (destination == RootDestination.HOME) {
         updateUi.release?.let { release ->
-            UpdateSheet(release = release, onDismiss = updateVm::dismissRelease)
+            UpdateSheet(
+                release = release,
+                download = updateUi.download,
+                needsInstallPermission = updateUi.needsInstallPermission,
+                onDownload = updateVm::startDownload,
+                onInstall = updateVm::installUpdate,
+                onDismiss = updateVm::dismissRelease
+            )
         }
     }
 

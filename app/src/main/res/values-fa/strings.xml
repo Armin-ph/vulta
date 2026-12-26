@@ -592,6 +592,15 @@
     <string name="update_notes_empty">برای این نسخه توضیحی منتشر نشده است</string>
     <string name="update_get">دریافت نسخهٔ جدید</string>
     <string name="update_later">بعداً</string>
+    <string name="update_downloading">در حال دریافت به‌روزرسانی…</string>
+    <string name="update_downloading_progress">در حال دریافت… %1$d٪</string>
+    <string name="update_verifying">در حال بررسی فایل…</string>
+    <string name="update_download_failed">دریافت به‌روزرسانی ناموفق بود؛ دوباره امتحان کن</string>
+    <string name="update_apk_invalid">فایل دریافتی معتبر نیست و نصب نشد</string>
+    <string name="update_no_apk">فایلی برای این نسخه در ریلیز گیت‌هاب پیدا نشد</string>
+    <string name="update_install">نصب نسخهٔ جدید</string>
+    <string name="update_retry">تلاش دوباره</string>
+    <string name="update_install_permission">برای نصب، اجازهٔ «نصب برنامه‌های ناشناس» را برای Vulta فعال کنید</string>
     <string name="about_website">وبسایت</string>
     <string name="about_github">گیت‌هاب پروژه</string>
     <string name="about_telegram">کانال تلگرام</string>
